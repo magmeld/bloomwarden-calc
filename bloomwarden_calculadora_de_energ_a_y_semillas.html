@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomwarden - Calculadora de Energía y Semillas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#07140f',
+                            900: '#0b2017',
+                            800: '#123123',
+                            700: '#1b4733',
+                            600: '#276347',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #123123 0%, #07140f 55%, #040b08 100%);
+            min-height: 100vh;
+        }
+        /* Custom range slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.2);
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: #34d399;
+            border: 3px solid #07140f;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: #34d399;
+            border: 3px solid #07140f;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
+        }
+        /* Hide number input arrows for cleaner look */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="text-emerald-50 font-sans antialiased selection:bg-emerald-500 selection:text-forest-950">
+
+    <!-- Contenedor principal -->
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-forest-900/70 backdrop-blur-md border border-emerald-500/20 rounded-3xl p-5 shadow-xl">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/20 shrink-0">
+                    🌱
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
+                        Bloomwarden
+                    </h1>
+                    <p class="text-xs sm:text-sm text-emerald-300/80 font-medium">
+                        Calculadora de Energía, Semillas y Maquinaria
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="reset-btn" type="button"
+                    class="px-4 py-2 rounded-2xl text-xs font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 border border-emerald-500/25 transition active:scale-95">
+                    ↺ Restablecer ejemplos
+                </button>
+            </div>
+        </header>
+
+        <!-- Panel de Energía y Maquinaria -->
+        <section class="bg-forest-900/70 backdrop-blur-md border border-emerald-500/20 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <span>🚜</span> Energía de tu Maquinaria
+                    </h2>
+                    <p class="text-xs text-emerald-300/75 mt-0.5">
+                        Configura la energía disponible de tus Tractores, Cosechadoras y Fumigadoras por separado.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tarjetas de Maquinaria -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <!-- Tractores -->
+                <div class="bg-forest-950/60 border border-emerald-500/20 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-white">🚜 Tractores</span>
+                        <span id="tractors-total" class="text-xs font-bold text-emerald-300">3330 Energía</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <label class="space-y-1">
+                            <span class="text-emerald-300/75 block font-semibold">Tractor 1</span>
+                            <input id="tractor1-energy" type="number" min="0" value="1665"
+                                class="w-full bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-emerald-400">
+                        </label>
+                        <label class="space-y-1">
+                            <span class="text-emerald-300/75 block font-semibold">Tractor 2</span>
+                            <input id="tractor2-energy" type="number" min="0" value="1665"
+                                class="w-full bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-emerald-400">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Cosechadoras -->
+                <div class="bg-forest-950/60 border border-amber-500/20 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-white">🌾 Cosechadoras</span>
+                        <span id="harvesters-total" class="text-xs font-bold text-amber-300">1010 Energía</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <label class="space-y-1">
+                            <span class="text-amber-300/75 block font-semibold">Cosechadora 1</span>
+                            <input id="harvester1-energy" type="number" min="0" value="505"
+                                class="w-full bg-forest-900 border border-amber-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-amber-400">
+                        </label>
+                        <label class="space-y-1">
+                            <span class="text-amber-300/75 block font-semibold">Cosechadora 2</span>
+                            <input id="harvester2-energy" type="number" min="0" value="505"
+                                class="w-full bg-forest-900 border border-amber-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-amber-400">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Fumigadoras -->
+                <div class="bg-forest-950/60 border border-sky-500/20 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-white">💧 Fumigadoras</span>
+                        <span id="sprayers-total" class="text-xs font-bold text-sky-300">710 Energía</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <label class="space-y-1">
+                            <span class="text-sky-300/75 block font-semibold">Fumigadora 1</span>
+                            <input id="sprayer1-energy" type="number" min="0" value="355"
+                                class="w-full bg-forest-900 border border-sky-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-sky-400">
+                        </label>
+                        <label class="space-y-1">
+                            <span class="text-sky-300/75 block font-semibold">Fumigadora 2</span>
+                            <input id="sprayer2-energy" type="number" min="0" value="355"
+                                class="w-full bg-forest-900 border border-sky-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-sky-400">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opción global de Arar -->
+            <div class="bg-forest-950/60 border border-emerald-500/15 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <label class="flex items-center gap-3 cursor-pointer select-none">
+                        <input id="arar-enabled" type="checkbox" class="w-5 h-5 rounded accent-emerald-400 cursor-pointer">
+                        <div>
+                            <span class="text-sm font-bold text-white block">⛏️ Incluir Arar por parcela</span>
+                            <span class="text-[11px] text-emerald-300/70">Desmárcalo si la tierra ya está arada.</span>
+                        </div>
+                    </label>
+                    <label class="flex items-center gap-1.5 bg-forest-900 border border-emerald-500/25 rounded-xl px-2.5 py-1 text-xs">
+                        <span class="text-emerald-300/80 font-semibold">Costo:</span>
+                        <input id="arar-cost" type="number" min="0" value="1"
+                            class="w-12 bg-transparent text-center font-bold text-white outline-none">
+                        <span class="text-emerald-300">⚡</span>
+                    </label>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="distribute-max-btn" type="button"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 transition active:scale-95">
+                        Repartir Máx
+                    </button>
+                    <button id="auto-fit-btn" type="button"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 transition active:scale-95">
+                        Auto-ajustar
+                    </button>
+                    <button id="clear-combo-btn" type="button"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 border border-emerald-500/20 transition active:scale-95">
+                        Limpiar cantidades
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista de filas de combinación -->
+            <div id="combo-list" class="space-y-2.5"></div>
+
+            <!-- Resumen y barra de progreso -->
+            <div class="bg-forest-950/70 border border-emerald-500/20 rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span class="font-semibold text-emerald-100">
+                        Total semillas: <strong id="combo-total-seeds" class="text-white">0</strong>
+                    </span>
+                    <span id="combo-energy-status" class="font-bold text-emerald-300">
+                        0 ⚡ en total
+                    </span>
+                </div>
+                <p id="combo-hint" class="text-[11px] text-emerald-200/75">
+                    Revisa abajo la energía disponible de cada herramienta por separado.
+                </p>
+
+                <!-- Barra segmentada -->
+                <div class="w-full h-3.5 bg-forest-800 rounded-full overflow-hidden flex">
+                    <div id="seg-seed" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                    <div id="seg-arar" class="h-full bg-amber-400 transition-all duration-150" style="width: 0%"></div>
+                    <div id="seg-regar" class="h-full bg-sky-400 transition-all duration-150" style="width: 0%"></div>
+                    <div id="seg-fumigar" class="h-full bg-purple-400 transition-all duration-150" style="width: 0%"></div>
+                </div>
+
+                <!-- Leyenda -->
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold">
+                    <span class="flex items-center gap-1.5 text-emerald-300">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        Sembrar: <strong id="lbl-seed" class="text-white">0</strong>
+                    </span>
+                    <span class="flex items-center gap-1.5 text-amber-300">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                        Arar: <strong id="lbl-arar" class="text-white">0</strong>
+                    </span>
+                    <span class="flex items-center gap-1.5 text-sky-300">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                        Riegos: <strong id="lbl-regar" class="text-white">0</strong>
+                    </span>
+                    <span class="flex items-center gap-1.5 text-purple-300">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+                        Fumigar: <strong id="lbl-fumigar" class="text-white">0</strong>
+                    </span>
+                </div>
+
+                <!-- Control de límites por maquinaria -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-emerald-500/15">
+                    <!-- Tractores: Arar + Sembrar -->
+                    <div id="limit-card-tractors" class="bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition">
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                            <span class="text-emerald-200">🚜 Tractores (Arar + Sembrar)</span>
+                            <span id="limit-badge-tractors" class="text-emerald-400">OK</span>
+                        </div>
+                        <div class="w-full h-2 bg-forest-800 rounded-full overflow-hidden">
+                            <div id="limit-bar-tractors" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                        </div>
+                        <div id="limit-text-tractors" class="text-[11px] text-emerald-200/80 font-medium">0 / 3330 EN</div>
+                    </div>
+
+                    <!-- Cosechadoras: Sembrar -->
+                    <div id="limit-card-harvesters" class="bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition">
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                            <span class="text-amber-200">🌾 Cosechadoras (Sembrar)</span>
+                            <span id="limit-badge-harvesters" class="text-emerald-400">OK</span>
+                        </div>
+                        <div class="w-full h-2 bg-forest-800 rounded-full overflow-hidden">
+                            <div id="limit-bar-harvesters" class="h-full bg-amber-400 transition-all duration-150" style="width: 0%"></div>
+                        </div>
+                        <div id="limit-text-harvesters" class="text-[11px] text-emerald-200/80 font-medium">0 / 1010 EN</div>
+                    </div>
+
+                    <!-- Fumigadoras: Fumigar -->
+                    <div id="limit-card-sprayers" class="bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition">
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                            <span class="text-sky-200">💧 Fumigadoras (Fumigar)</span>
+                            <span id="limit-badge-sprayers" class="text-emerald-400">OK</span>
+                        </div>
+                        <div class="w-full h-2 bg-forest-800 rounded-full overflow-hidden">
+                            <div id="limit-bar-sprayers" class="h-full bg-sky-400 transition-all duration-150" style="width: 0%"></div>
+                        </div>
+                        <div id="limit-text-sprayers" class="text-[11px] text-emerald-200/80 font-medium">0 / 710 EN</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculadora Rápida por Semilla -->
+        <section class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <span>🌿</span> Mis Semillas (Cálculo Individual)
+                    </h2>
+                    <p class="text-xs text-emerald-300/75">
+                        Edita el costo de sembrar, riegos o fumigar de cada cultivo.
+                    </p>
+                </div>
+                <button id="add-seed-btn" type="button"
+                    class="px-4 py-2 rounded-2xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-forest-950 transition shadow-md shadow-emerald-500/20 active:scale-95">
+                    + Agregar semilla
+                </button>
+            </div>
+
+            <div id="seeds-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+    </div>
+
+    <!-- Modal Agregar Semilla -->
+    <div id="add-seed-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-forest-900 border border-emerald-500/30 rounded-3xl p-6 w-full max-w-sm shadow-2xl space-y-4">
+            <h3 class="text-lg font-bold text-white">Nueva semilla</h3>
+            <div class="space-y-3 text-sm">
+                <label class="block space-y-1">
+                    <span class="text-xs font-semibold text-emerald-300">Nombre</span>
+                    <input id="new-seed-name" type="text" placeholder="Ej. Lavanda"
+                        class="w-full bg-forest-950 border border-emerald-500/30 rounded-xl px-3 py-2 text-white outline-none focus:border-emerald-400">
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                    <label class="block space-y-1">
+                        <span class="text-xs font-semibold text-emerald-300">Emoji</span>
+                        <input id="new-seed-emoji" type="text" value="🌱"
+                            class="w-full bg-forest-950 border border-emerald-500/30 rounded-xl px-3 py-2 text-center text-white outline-none focus:border-emerald-400">
+                    </label>
+                    <label class="block space-y-1">
+                        <span class="text-xs font-semibold text-emerald-300">⚡ Sembrar</span>
+                        <input id="new-seed-cost" type="number" min="0" value="1"
+                            class="w-full bg-forest-950 border border-emerald-500/30 rounded-xl px-3 py-2 text-center text-white outline-none focus:border-emerald-400">
+                    </label>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <label class="block space-y-1">
+                        <span class="text-xs font-semibold text-sky-300">💧 Riegos</span>
+                        <input id="new-seed-riegos" type="number" min="0" value="1"
+                            class="w-full bg-forest-950 border border-emerald-500/30 rounded-xl px-3 py-2 text-center text-white outline-none focus:border-emerald-400">
+                    </label>
+                    <label class="block space-y-1">
+                        <span class="text-xs font-semibold text-purple-300">🧴 Fumigar</span>
+                        <input id="new-seed-fumigar" type="number" min="0" value="0"
+                            class="w-full bg-forest-950 border border-emerald-500/30 rounded-xl px-3 py-2 text-center text-white outline-none focus:border-emerald-400">
+                    </label>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="cancel-add-seed" type="button"
+                    class="px-4 py-2 rounded-xl text-xs font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 transition">
+                    Cancelar
+                </button>
+                <button id="confirm-add-seed" type="button"
+                    class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-forest-950 transition">
+                    Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Lógica -->
+    <script>
+        const STORAGE_KEY = 'bloomwarden_calc_state_v5';
+
+        const DEFAULT_STATE = {
+            energy: 5050,
+            ararEnabled: true,
+            ararCost: 1,
+            machinery: {
+                tractor1Energy: 1665,
+                tractor2Energy: 1665,
+                harvester1Energy: 505,
+                harvester2Energy: 505,
+                sprayer1Energy: 355,
+                sprayer2Energy: 355
+            },
+            seeds: [
+                { id: 'ajo', name: 'Ajo', emoji: '🧄', seedCost: 1, riegos: 2, fumigar: 0, qty: 0, selected: true },
+                { id: 'mostaza', name: 'Mostaza', emoji: '🌿', seedCost: 1, riegos: 1, fumigar: 1, qty: 0, selected: true },
+                { id: 'manzanilla', name: 'Manzanilla', emoji: '🌼', seedCost: 1, riegos: 1, fumigar: 0, qty: 0, selected: true }
+            ]
+        };
+
+        let state = loadState();
+
+        function cloneDefault() {
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return cloneDefault();
+                const parsed = JSON.parse(raw);
+                return {
+                    ...cloneDefault(),
+                    ...parsed,
+                    machinery: {
+                        ...DEFAULT_STATE.machinery,
+                        ...(parsed.machinery || {}),
+                        tractor1Energy: parsed.machinery?.tractor1Energy ?? parsed.machinery?.tractorsMax ?? DEFAULT_STATE.machinery.tractor1Energy,
+                        tractor2Energy: parsed.machinery?.tractor2Energy ?? parsed.machinery?.tractorsMax ?? DEFAULT_STATE.machinery.tractor2Energy,
+                        harvester1Energy: parsed.machinery?.harvester1Energy ?? parsed.machinery?.harvestersMax ?? DEFAULT_STATE.machinery.harvester1Energy,
+                        harvester2Energy: parsed.machinery?.harvester2Energy ?? parsed.machinery?.harvestersMax ?? DEFAULT_STATE.machinery.harvester2Energy,
+                        sprayer1Energy: parsed.machinery?.sprayer1Energy ?? parsed.machinery?.sprayersMax ?? DEFAULT_STATE.machinery.sprayer1Energy,
+                        sprayer2Energy: parsed.machinery?.sprayer2Energy ?? parsed.machinery?.sprayersMax ?? DEFAULT_STATE.machinery.sprayer2Energy
+                    },
+                    seeds: Array.isArray(parsed.seeds) && parsed.seeds.length > 0
+                        ? parsed.seeds.map(s => ({
+                            id: s.id || ('s_' + Math.random().toString(36).slice(2, 7)),
+                            name: s.name || 'Semilla',
+                            emoji: s.emoji || '🌱',
+                            seedCost: Number(s.seedCost ?? 1),
+                            riegos: Number(s.riegos ?? 1),
+                            fumigar: Number(s.fumigar ?? 0),
+                            qty: Number(s.qty ?? 0),
+                            selected: s.selected !== false
+                        }))
+                        : cloneDefault().seeds
+                };
+            } catch {
+                return cloneDefault();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch {
+                // Ignorar errores de cuota en storage
+            }
+        }
+
+        function getArarCostPerSeed() {
+            return state.ararEnabled ? Number(state.ararCost || 0) : 0;
+        }
+
+        function getSeedTotalCost(seed) {
+            return Number(seed.seedCost || 0) + getArarCostPerSeed() + Number(seed.riegos || 0) + Number(seed.fumigar || 0);
+        }
+
+        function getBreakdownLabel(seed) {
+            const parts = [`${seed.seedCost} sem`];
+            if (state.ararEnabled && state.ararCost > 0) parts.push(`${state.ararCost} arar`);
+            if (seed.riegos > 0) parts.push(`${seed.riegos} ${seed.riegos === 1 ? 'riego' : 'riegos'}`);
+            if (seed.fumigar > 0) parts.push(`${seed.fumigar} fum`);
+            return parts.join(' + ');
+        }
+
+        function getMachineryTotals() {
+            const m = state.machinery;
+            const tractors = Math.max(0, Number(m.tractor1Energy || 0) + Number(m.tractor2Energy || 0));
+            const harvesters = Math.max(0, Number(m.harvester1Energy || 0) + Number(m.harvester2Energy || 0));
+            const sprayers = Math.max(0, Number(m.sprayer1Energy || 0) + Number(m.sprayer2Energy || 0));
+            return { tractors, harvesters, sprayers, total: tractors + harvesters + sprayers };
+        }
+
+        // Referencias DOM
+        const ararEnabled = document.getElementById('arar-enabled');
+        const ararCost = document.getElementById('arar-cost');
+
+        const tractor1Energy = document.getElementById('tractor1-energy');
+        const tractor2Energy = document.getElementById('tractor2-energy');
+        const tractorsTotal = document.getElementById('tractors-total');
+        const harvester1Energy = document.getElementById('harvester1-energy');
+        const harvester2Energy = document.getElementById('harvester2-energy');
+        const harvestersTotal = document.getElementById('harvesters-total');
+        const sprayer1Energy = document.getElementById('sprayer1-energy');
+        const sprayer2Energy = document.getElementById('sprayer2-energy');
+        const sprayersTotal = document.getElementById('sprayers-total');
+
+        const seedsGrid = document.getElementById('seeds-grid');
+        const comboList = document.getElementById('combo-list');
+        const comboTotalSeeds = document.getElementById('combo-total-seeds');
+        const comboEnergyStatus = document.getElementById('combo-energy-status');
+        const comboHint = document.getElementById('combo-hint');
+
+        const segSeed = document.getElementById('seg-seed');
+        const segArar = document.getElementById('seg-arar');
+        const segRegar = document.getElementById('seg-regar');
+        const segFumigar = document.getElementById('seg-fumigar');
+        const lblSeed = document.getElementById('lbl-seed');
+        const lblArar = document.getElementById('lbl-arar');
+        const lblRegar = document.getElementById('lbl-regar');
+        const lblFumigar = document.getElementById('lbl-fumigar');
+
+        const resetBtn = document.getElementById('reset-btn');
+        const distributeMaxBtn = document.getElementById('distribute-max-btn');
+        const autoFitBtn = document.getElementById('auto-fit-btn');
+        const clearComboBtn = document.getElementById('clear-combo-btn');
+        const addSeedBtn = document.getElementById('add-seed-btn');
+        const addSeedModal = document.getElementById('add-seed-modal');
+        const cancelAddSeed = document.getElementById('cancel-add-seed');
+        const confirmAddSeed = document.getElementById('confirm-add-seed');
+
+        function syncTopControls() {
+            const totals = getMachineryTotals();
+            state.energy = totals.total;
+
+            ararEnabled.checked = state.ararEnabled;
+            ararCost.value = state.ararCost;
+
+            tractor1Energy.value = state.machinery.tractor1Energy;
+            tractor2Energy.value = state.machinery.tractor2Energy;
+            tractorsTotal.textContent = `${totals.tractors} Energía`;
+
+            harvester1Energy.value = state.machinery.harvester1Energy;
+            harvester2Energy.value = state.machinery.harvester2Energy;
+            harvestersTotal.textContent = `${totals.harvesters} Energía`;
+
+            sprayer1Energy.value = state.machinery.sprayer1Energy;
+            sprayer2Energy.value = state.machinery.sprayer2Energy;
+            sprayersTotal.textContent = `${totals.sprayers} Energía`;
+        }
+
+        function renderSeedsGrid() {
+            seedsGrid.innerHTML = '';
+            state.seeds.forEach(seed => {
+                const totalPerSeed = getSeedTotalCost(seed);
+                const maxPlant = totalPerSeed > 0 ? Math.floor(state.energy / totalPerSeed) : 0;
+                const leftover = totalPerSeed > 0 ? state.energy - (maxPlant * totalPerSeed) : state.energy;
+
+                const card = document.createElement('div');
+                card.className = 'bg-forest-900/75 border border-emerald-500/20 rounded-3xl p-4 sm:p-5 flex flex-col gap-3 shadow-lg';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-2xl">${seed.emoji}</span>
+                            <div>
+                                <h3 class="font-bold text-white leading-tight">${seed.name}</h3>
+                                <p id="card-breakdown-${seed.id}" class="text-[11px] text-emerald-300/80">${totalPerSeed} ⚡ c/u (${getBreakdownLabel(seed)})</p>
+                            </div>
+                        </div>
+                        <button type="button" data-del="${seed.id}" title="Eliminar"
+                            class="text-xs text-rose-300/70 hover:text-rose-300 px-2 py-1 rounded-lg hover:bg-rose-500/10 transition">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-[11px]">
+                        <label class="bg-forest-950/60 border border-emerald-500/15 rounded-xl p-2 text-center space-y-1">
+                            <span class="text-emerald-300 block font-semibold">⚡ Sembrar</span>
+                            <input type="number" min="0" value="${seed.seedCost}" data-field="seedCost" data-id="${seed.id}"
+                                class="w-full bg-transparent text-center text-sm font-bold text-white outline-none">
+                        </label>
+                        <label class="bg-forest-950/60 border border-sky-500/20 rounded-xl p-2 text-center space-y-1">
+                            <span class="text-sky-300 block font-semibold">💧 Riegos</span>
+                            <input type="number" min="0" value="${seed.riegos}" data-field="riegos" data-id="${seed.id}"
+                                class="w-full bg-transparent text-center text-sm font-bold text-white outline-none">
+                        </label>
+                        <label class="bg-forest-950/60 border border-purple-500/20 rounded-xl p-2 text-center space-y-1">
+                            <span class="text-purple-300 block font-semibold">🧴 Fumigar</span>
+                            <input type="number" min="0" value="${seed.fumigar}" data-field="fumigar" data-id="${seed.id}"
+                                class="w-full bg-transparent text-center text-sm font-bold text-white outline-none">
+                        </label>
+                    </div>
+
+                    <div class="bg-forest-950/70 border border-emerald-500/15 rounded-2xl p-3 flex items-center justify-between mt-auto">
+                        <div>
+                            <span class="text-[11px] text-emerald-300/70 block">Puedes sembrar</span>
+                            <span id="card-max-${seed.id}" class="text-2xl font-extrabold text-emerald-300">${maxPlant}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[11px] text-emerald-300/70 block">Sobran</span>
+                            <span id="card-leftover-${seed.id}" class="text-sm font-bold text-white">${leftover} ⚡</span>
+                        </div>
+                    </div>
+                `;
+                seedsGrid.appendChild(card);
+            });
+
+            seedsGrid.querySelectorAll('[data-field]').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    const field = e.currentTarget.getAttribute('data-field');
+                    const s = state.seeds.find(x => x.id === id);
+                    if (!s) return;
+                    s[field] = Math.max(0, Number(e.currentTarget.value || 0));
+                    saveState();
+
+                    // Actualizar solo los textos de la tarjeta sin recrear el input (mantiene el foco)
+                    const totalPerSeed = getSeedTotalCost(s);
+                    const maxPlant = totalPerSeed > 0 ? Math.floor(state.energy / totalPerSeed) : 0;
+                    const leftover = totalPerSeed > 0 ? state.energy - (maxPlant * totalPerSeed) : state.energy;
+                    const breakdownEl = document.getElementById(`card-breakdown-${s.id}`);
+                    const maxEl = document.getElementById(`card-max-${s.id}`);
+                    const leftoverEl = document.getElementById(`card-leftover-${s.id}`);
+                    if (breakdownEl) breakdownEl.textContent = `${totalPerSeed} ⚡ c/u (${getBreakdownLabel(s)})`;
+                    if (maxEl) maxEl.textContent = maxPlant;
+                    if (leftoverEl) leftoverEl.textContent = `${leftover} ⚡`;
+
+                    renderComboList();
+                    updateComboSummary();
+                });
+            });
+
+            seedsGrid.querySelectorAll('[data-del]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.getAttribute('data-del');
+                    state.seeds = state.seeds.filter(x => x.id !== id);
+                    saveState();
+                    renderAll();
+                });
+            });
+        }
+
+        function renderComboList() {
+            comboList.innerHTML = '';
+            state.seeds.forEach(seed => {
+                const totalPerSeed = getSeedTotalCost(seed);
+                const row = document.createElement('div');
+                row.className = 'bg-forest-950/60 border border-emerald-500/15 rounded-2xl p-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" ${seed.selected !== false ? 'checked' : ''} data-select="${seed.id}"
+                            title="Incluir en Repartir Máx"
+                            class="w-4 h-4 rounded accent-sky-400 cursor-pointer shrink-0">
+                        <span class="text-xl">${seed.emoji}</span>
+                        <div class="min-w-0">
+                            <span class="text-sm font-bold text-white block truncate">${seed.name}</span>
+                            <span class="text-[11px] text-emerald-300/70">${totalPerSeed} ⚡ c/u (${getBreakdownLabel(seed)})</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 ml-auto flex-wrap justify-end">
+                        <button type="button" data-dec="${seed.id}" class="w-8 h-8 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold flex items-center justify-center active:scale-95">-</button>
+                        <input type="number" min="0" value="${seed.qty}" data-qty="${seed.id}"
+                            class="w-16 bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1 text-center text-sm font-bold text-white outline-none focus:border-emerald-400">
+                        <button type="button" data-inc="${seed.id}" class="w-8 h-8 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold flex items-center justify-center active:scale-95">+</button>
+                        <button type="button" data-add10="${seed.id}" class="px-2 py-1.5 rounded-xl text-[11px] font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 border border-emerald-500/20 active:scale-95">+10</button>
+                        <button type="button" data-add50="${seed.id}" class="px-2 py-1.5 rounded-xl text-[11px] font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 border border-emerald-500/20 active:scale-95">+50</button>
+                        <button type="button" data-min="${seed.id}"
+                            class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 transition active:scale-95">
+                            Mín
+                        </button>
+                        <button type="button" data-fill="${seed.id}"
+                            class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/25 transition active:scale-95">
+                            Máx
+                        </button>
+                    </div>
+                `;
+                comboList.appendChild(row);
+            });
+
+            comboList.querySelectorAll('[data-select]').forEach(chk => {
+                chk.addEventListener('change', (e) => {
+                    const s = state.seeds.find(x => x.id === e.currentTarget.getAttribute('data-select'));
+                    if (!s) return;
+                    s.selected = e.currentTarget.checked;
+                    saveState();
+                });
+            });
+
+            comboList.querySelectorAll('[data-dec]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const s = state.seeds.find(x => x.id === e.currentTarget.getAttribute('data-dec'));
+                    if (!s) return;
+                    s.qty = Math.max(0, s.qty - 1);
+                    saveState();
+                    renderComboList();
+                    updateComboSummary();
+                });
+            });
+
+            comboList.querySelectorAll('[data-inc]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const s = state.seeds.find(x => x.id === e.currentTarget.getAttribute('data-inc'));
+                    if (!s) return;
+                    s.qty += 1;
+                    saveState();
+                    renderComboList();
+                    updateComboSummary();
+                });
+            });
+
+            comboList.querySelectorAll('[data-add10]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const s = state.seeds.find(x => x.id === e.currentTarget.getAttribute('data-add10'));
+                    if (!s) return;
+                    s.qty += 10;
+                    saveState();
+                    renderComboList();
+                    updateComboSummary();
+                });
+            });
+
+            comboList.querySelectorAll('[data-add50]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const s = state.seeds.find(x => x.id === e.currentTarget.getAttribute('data-add50'));
+                    if (!s) return;
+                    s.qty += 50;
+                    saveState();
+                    renderComboList();
+                    updateComboSummary();
+                });
+            });
+
+            comboList.querySelectorAll('[data-qty]').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const s = state.seeds.find(x => x.id === e.currentTarget.getAttribute('data-qty'));
+                    if (!s) return;
+                    s.qty = Math.max(0, Number(e.currentTarget.value || 0));
+                    saveState();
+                    updateComboSummary();
+                });
+            });
+
+            comboList.querySelectorAll('[data-min]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const s = state.seeds.find(x => x.id === e.currentTarget.getAttribute('data-min'));
+                    if (!s) return;
+                    s.qty = 0;
+                    saveState();
+                    renderComboList();
+                    updateComboSummary();
+                });
+            });
+
+            comboList.querySelectorAll('[data-fill]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    maximizeSeed(e.currentTarget.getAttribute('data-fill'));
+                });
+            });
+        }
+
+        function maximizeSeed(seedId) {
+            const target = state.seeds.find(x => x.id === seedId);
+            if (!target) return;
+            const costTarget = getSeedTotalCost(target);
+            if (costTarget <= 0) return;
+
+            const ararUnit = getArarCostPerSeed();
+            const seedUnit = Math.max(0, Number(target.seedCost || 0));
+            const fumigarUnit = Math.max(0, Number(target.fumigar || 0));
+            const tractorUnit = ararUnit + seedUnit;
+
+            let usedEnergy = 0;
+            let usedTractors = 0;
+            let usedHarvesters = 0;
+            let usedSprayers = 0;
+
+            state.seeds.forEach(s => {
+                if (s.id !== seedId) {
+                    const q = Math.max(0, Number(s.qty || 0));
+                    const sSeed = Math.max(0, Number(s.seedCost || 0));
+                    const sFum = Math.max(0, Number(s.fumigar || 0));
+                    usedEnergy += q * getSeedTotalCost(s);
+                    usedTractors += q * (ararUnit + sSeed);
+                    usedHarvesters += q * sSeed;
+                    usedSprayers += q * sFum;
+                }
+            });
+
+            const limits = getMachineryTotals();
+            const maxByEnergy = Math.floor(Math.max(0, state.energy - usedEnergy) / costTarget);
+            const maxByTractors = tractorUnit > 0 ? Math.floor(Math.max(0, limits.tractors - usedTractors) / tractorUnit) : Infinity;
+            const maxByHarvesters = seedUnit > 0 ? Math.floor(Math.max(0, limits.harvesters - usedHarvesters) / seedUnit) : Infinity;
+            const maxBySprayers = fumigarUnit > 0 ? Math.floor(Math.max(0, limits.sprayers - usedSprayers) / fumigarUnit) : Infinity;
+
+            target.qty = Math.max(0, Math.min(maxByEnergy, maxByTractors, maxByHarvesters, maxBySprayers));
+            saveState();
+            renderComboList();
+            updateComboSummary();
+        }
+
+        function autoAdjustSeeds() {
+            const activeSeeds = state.seeds.filter(s => Math.max(0, Number(s.qty || 0)) > 0);
+            if (activeSeeds.length === 0) return;
+
+            const ararUnit = getArarCostPerSeed();
+            const limits = getMachineryTotals();
+
+            let usedEnergy = 0;
+            let usedTractors = 0;
+            let usedHarvesters = 0;
+            let usedSprayers = 0;
+
+            activeSeeds.forEach(s => {
+                const q = Math.max(0, Number(s.qty || 0));
+                const sSeed = Math.max(0, Number(s.seedCost || 0));
+                const sFum = Math.max(0, Number(s.fumigar || 0));
+                usedEnergy += q * getSeedTotalCost(s);
+                usedTractors += q * (ararUnit + sSeed);
+                usedHarvesters += q * sSeed;
+                usedSprayers += q * sFum;
+            });
+
+            const ratios = [];
+            if (usedEnergy > 0) ratios.push(state.energy / usedEnergy);
+            if (usedTractors > 0) ratios.push(limits.tractors / usedTractors);
+            if (usedHarvesters > 0) ratios.push(limits.harvesters / usedHarvesters);
+            if (usedSprayers > 0) ratios.push(limits.sprayers / usedSprayers);
+
+            const factor = ratios.length > 0 ? Math.min(...ratios) : 1;
+
+            activeSeeds.forEach(s => {
+                s.qty = Math.floor(Math.max(0, Number(s.qty || 0)) * factor);
+            });
+
+            // Intentar aprovechar la energía sobrante semilla por semilla sin pasar ningún límite
+            let added = true;
+            while (added) {
+                added = false;
+                for (const s of activeSeeds) {
+                    const sCost = getSeedTotalCost(s);
+                    const sSeed = Math.max(0, Number(s.seedCost || 0));
+                    const sFum = Math.max(0, Number(s.fumigar || 0));
+
+                    let curE = 0, curT = 0, curH = 0, curS = 0;
+                    state.seeds.forEach(x => {
+                        const q = Math.max(0, Number(x.qty || 0));
+                        const xSeed = Math.max(0, Number(x.seedCost || 0));
+                        const xFum = Math.max(0, Number(x.fumigar || 0));
+                        curE += q * getSeedTotalCost(x);
+                        curT += q * (ararUnit + xSeed);
+                        curH += q * xSeed;
+                        curS += q * xFum;
+                    });
+
+                    if (
+                        curE + sCost <= state.energy &&
+                        curT + ararUnit + sSeed <= limits.tractors &&
+                        curH + sSeed <= limits.harvesters &&
+                        curS + sFum <= limits.sprayers
+                    ) {
+                        s.qty += 1;
+                        added = true;
+                    }
+                }
+            }
+
+            saveState();
+            renderComboList();
+            updateComboSummary();
+        }
+
+        function distributeMaxAllSeeds() {
+            const selectedSeeds = state.seeds.filter(s => s.selected !== false);
+            if (selectedSeeds.length === 0) return;
+            state.seeds.forEach(s => {
+                s.qty = s.selected !== false ? 1 : 0;
+            });
+            autoAdjustSeeds();
+        }
+
+        function updateLimitCard(key, used, max, okBarClass) {
+            const card = document.getElementById(`limit-card-${key}`);
+            const badge = document.getElementById(`limit-badge-${key}`);
+            const bar = document.getElementById(`limit-bar-${key}`);
+            const text = document.getElementById(`limit-text-${key}`);
+            if (!card || !badge || !bar || !text) return;
+
+            const over = used > max;
+            const pct = max > 0 ? Math.min(100, (used / max) * 100) : (used > 0 ? 100 : 0);
+            bar.style.width = `${pct}%`;
+
+            if (over) {
+                card.className = 'bg-rose-950/50 border border-rose-500/50 rounded-xl p-3 space-y-1.5 transition';
+                badge.className = 'text-rose-400';
+                badge.textContent = `Excedido (+${used - max})`;
+                bar.className = 'h-full bg-rose-500 transition-all duration-150';
+            } else {
+                const remainingRatio = max > 0 ? (max - used) / max : 0;
+                if (remainingRatio < 0.25) {
+                    card.className = 'bg-rose-950/35 border border-rose-500/40 rounded-xl p-3 space-y-1.5 transition';
+                    badge.className = 'text-rose-400';
+                    badge.textContent = 'Crítico';
+                    bar.className = 'h-full bg-rose-500 transition-all duration-150';
+                } else if (remainingRatio < 0.5) {
+                    card.className = 'bg-amber-950/30 border border-amber-500/40 rounded-xl p-3 space-y-1.5 transition';
+                    badge.className = 'text-amber-300';
+                    badge.textContent = 'Medio';
+                    bar.className = 'h-full bg-amber-400 transition-all duration-150';
+                } else {
+                    card.className = 'bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition';
+                    badge.className = 'text-emerald-400';
+                    badge.textContent = 'OK';
+                    bar.className = 'h-full bg-emerald-400 transition-all duration-150';
+                }
+            }
+            text.textContent = `${used} / ${max} Energía`;
+        }
+
+        function updateComboSummary() {
+            let totalSeeds = 0;
+            let sumSeed = 0;
+            let sumArar = 0;
+            let sumRegar = 0;
+            let sumFumigar = 0;
+            const ararUnit = getArarCostPerSeed();
+
+            state.seeds.forEach(s => {
+                const q = Math.max(0, Number(s.qty || 0));
+                totalSeeds += q;
+                sumSeed += q * Number(s.seedCost || 0);
+                sumArar += q * ararUnit;
+                sumRegar += q * Number(s.riegos || 0);
+                sumFumigar += q * Number(s.fumigar || 0);
+            });
+
+            const totalUsed = sumSeed + sumArar + sumRegar + sumFumigar;
+            const diff = state.energy - totalUsed;
+            const over = totalUsed > state.energy;
+
+            comboTotalSeeds.textContent = totalSeeds;
+            lblSeed.textContent = sumSeed;
+            lblArar.textContent = sumArar;
+            lblRegar.textContent = sumRegar;
+            lblFumigar.textContent = sumFumigar;
+
+            const limits = getMachineryTotals();
+            const overAny =
+                (sumArar + sumSeed) > limits.tractors ||
+                sumSeed > limits.harvesters ||
+                sumFumigar > limits.sprayers;
+
+            if (overAny) {
+                comboEnergyStatus.textContent = `${totalUsed} ⚡ (Excedido en alguna herramienta)`;
+                comboEnergyStatus.className = 'font-bold text-rose-400';
+                comboHint.textContent = 'Revisa las tarjetas rojas abajo para ver qué herramienta superó su energía.';
+            } else {
+                comboEnergyStatus.textContent = `${totalUsed} ⚡ en uso`;
+                comboEnergyStatus.className = 'font-bold text-emerald-300';
+                comboHint.textContent = totalSeeds === 0
+                    ? 'Usa los botones +10, +50 o Máx para armar tu siembra rápidamente.'
+                    : `Plan listo: puedes sembrar ${totalSeeds} semillas dentro de los límites de tu maquinaria.`;
+            }
+
+            const base = totalUsed > 0 ? Math.max(totalUsed, state.energy || 1) : 1;
+            segSeed.className = `h-full ${overAny ? 'bg-rose-500' : 'bg-emerald-400'} transition-all duration-150`;
+            segSeed.style.width = `${(sumSeed / base) * 100}%`;
+            segArar.style.width = `${(sumArar / base) * 100}%`;
+            segRegar.style.width = `${(sumRegar / base) * 100}%`;
+            segFumigar.style.width = `${(sumFumigar / base) * 100}%`;
+
+            updateLimitCard('tractors', sumArar + sumSeed, limits.tractors, 'bg-emerald-400');
+            updateLimitCard('harvesters', sumSeed, limits.harvesters, 'bg-amber-400');
+            updateLimitCard('sprayers', sumFumigar, limits.sprayers, 'bg-sky-400');
+        }
+
+        function renderAll() {
+            syncTopControls();
+            renderSeedsGrid();
+            renderComboList();
+            updateComboSummary();
+        }
+
+        // Event listeners de energía y arar
+        ararEnabled.addEventListener('change', () => {
+            state.ararEnabled = ararEnabled.checked;
+            saveState();
+            renderAll();
+        });
+
+        ararCost.addEventListener('input', () => {
+            state.ararCost = Math.max(0, Number(ararCost.value || 0));
+            saveState();
+            renderAll();
+        });
+
+        // Maquinaria listeners
+        [
+            [tractor1Energy, 'tractor1Energy'],
+            [tractor2Energy, 'tractor2Energy'],
+            [harvester1Energy, 'harvester1Energy'],
+            [harvester2Energy, 'harvester2Energy'],
+            [sprayer1Energy, 'sprayer1Energy'],
+            [sprayer2Energy, 'sprayer2Energy']
+        ].forEach(([el, key]) => {
+            el.addEventListener('input', () => {
+                state.machinery[key] = Math.max(0, Number(el.value || 0));
+                state.energy = getMachineryTotals().total;
+                saveState();
+                renderAll();
+            });
+        });
+
+        distributeMaxBtn.addEventListener('click', () => {
+            distributeMaxAllSeeds();
+        });
+
+        autoFitBtn.addEventListener('click', () => {
+            autoAdjustSeeds();
+        });
+
+        clearComboBtn.addEventListener('click', () => {
+            state.seeds.forEach(s => { s.qty = 0; });
+            saveState();
+            renderComboList();
+            updateComboSummary();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            state = cloneDefault();
+            saveState();
+            renderAll();
+        });
+
+        // Modal agregar semilla
+        addSeedBtn.addEventListener('click', () => {
+            addSeedModal.classList.remove('hidden');
+            addSeedModal.classList.add('flex');
+            document.getElementById('new-seed-name').focus();
+        });
+
+        cancelAddSeed.addEventListener('click', () => {
+            addSeedModal.classList.add('hidden');
+            addSeedModal.classList.remove('flex');
+        });
+
+        confirmAddSeed.addEventListener('click', () => {
+            const name = document.getElementById('new-seed-name').value.trim();
+            if (!name) return;
+            const emoji = document.getElementById('new-seed-emoji').value.trim() || '🌱';
+            const seedCost = Math.max(0, Number(document.getElementById('new-seed-cost').value || 0));
+            const riegos = Math.max(0, Number(document.getElementById('new-seed-riegos').value || 0));
+            const fumigar = Math.max(0, Number(document.getElementById('new-seed-fumigar').value || 0));
+
+            state.seeds.push({
+                id: 's_' + Date.now(),
+                name,
+                emoji,
+                seedCost,
+                riegos,
+                fumigar,
+                qty: 0,
+                selected: true
+            });
+            saveState();
+            addSeedModal.classList.add('hidden');
+            addSeedModal.classList.remove('flex');
+            document.getElementById('new-seed-name').value = '';
+            renderAll();
+        });
+
+        // Inicialización
+        renderAll();
+    </script>
+</body>
+</html>
