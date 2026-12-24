@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bloomwarden - Calculadora de Energía y Semillas</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2310b981'/%3E%3Ctext x='50%25' y='54%25' font-size='60' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2310b981'/%3E%3Ctext x='50%25' y='54%25' font-size='60' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#0b2017">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,6 +209,30 @@
                 </div>
             </div>
 
+            <!-- Panel de Campos 1 al 6 -->
+            <div class="bg-forest-950/60 border border-emerald-500/20 rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <span>🗺️</span> Campos de Siembra (1 - 6)
+                        </h3>
+                        <p class="text-[11px] text-emerald-300/75">
+                            Selecciona los campos donde vas a sembrar, elige la semilla y ajusta sus cuadros para sumarlos a tu plan.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="fields-selected-summary" class="text-[11px] font-bold text-emerald-300 bg-forest-900 border border-emerald-500/25 rounded-xl px-2.5 py-1">
+                            0 cuadros seleccionados
+                        </span>
+                        <button id="apply-fields-btn" type="button"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-forest-950 transition active:scale-95">
+                            + Sumar a la siembra
+                        </button>
+                    </div>
+                </div>
+                <div id="fields-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+            </div>
+
             <!-- Lista de filas de combinación -->
             <div id="combo-list" class="space-y-2.5"></div>
 
@@ -253,10 +280,10 @@
 
                 <!-- Control de límites por maquinaria -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-emerald-500/15">
-                    <!-- Tractores: Arar + Sembrar -->
+                    <!-- Tractores: Arar + Sembrar + Riegos -->
                     <div id="limit-card-tractors" class="bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition">
                         <div class="flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-emerald-200">🚜 Tractores (Arar + Sembrar)</span>
+                            <span class="text-emerald-200">🚜 Tractores (Arar + Sem + Riegos)</span>
                             <span id="limit-badge-tractors" class="text-emerald-400">OK</span>
                         </div>
                         <div class="w-full h-2 bg-forest-800 rounded-full overflow-hidden">
@@ -265,10 +292,10 @@
                         <div id="limit-text-tractors" class="text-[11px] text-emerald-200/80 font-medium">0 / 3330 EN</div>
                     </div>
 
-                    <!-- Cosechadoras: Sembrar -->
+                    <!-- Cosechadoras: Cosechar -->
                     <div id="limit-card-harvesters" class="bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition">
                         <div class="flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-amber-200">🌾 Cosechadoras (Sembrar)</span>
+                            <span class="text-amber-200">🌾 Cosechadoras (Cosechar)</span>
                             <span id="limit-badge-harvesters" class="text-emerald-400">OK</span>
                         </div>
                         <div class="w-full h-2 bg-forest-800 rounded-full overflow-hidden">
@@ -364,7 +391,7 @@
 
     <!-- Script de Lógica -->
     <script>
-        const STORAGE_KEY = 'bloomwarden_calc_state_v5';
+        const STORAGE_KEY = 'bloomwarden_calc_state_v6';
 
         const DEFAULT_STATE = {
             energy: 5050,
@@ -378,6 +405,14 @@
                 sprayer1Energy: 355,
                 sprayer2Energy: 355
             },
+            fields: [
+                { id: 1, name: 'Campo 1', plots: 80, selected: false, seedId: 'ajo' },
+                { id: 2, name: 'Campo 2', plots: 120, selected: false, seedId: 'ajo' },
+                { id: 3, name: 'Campo 3', plots: 160, selected: false, seedId: 'ajo' },
+                { id: 4, name: 'Campo 4', plots: 220, selected: false, seedId: 'ajo' },
+                { id: 5, name: 'Campo 5', plots: 280, selected: false, seedId: 'ajo' },
+                { id: 6, name: 'Campo 6', plots: 360, selected: false, seedId: 'ajo' }
+            ],
             seeds: [
                 { id: 'ajo', name: 'Ajo', emoji: '🧄', seedCost: 1, riegos: 2, fumigar: 0, qty: 0, selected: true },
                 { id: 'mostaza', name: 'Mostaza', emoji: '🌿', seedCost: 1, riegos: 1, fumigar: 1, qty: 0, selected: true },
@@ -409,6 +444,15 @@
                         sprayer1Energy: parsed.machinery?.sprayer1Energy ?? parsed.machinery?.sprayersMax ?? DEFAULT_STATE.machinery.sprayer1Energy,
                         sprayer2Energy: parsed.machinery?.sprayer2Energy ?? parsed.machinery?.sprayersMax ?? DEFAULT_STATE.machinery.sprayer2Energy
                     },
+                    fields: Array.isArray(parsed.fields) && parsed.fields.length === 6
+                        ? parsed.fields.map((f, idx) => ({
+                            id: f.id ?? (idx + 1),
+                            name: f.name || `Campo ${idx + 1}`,
+                            plots: Math.max(0, Number(f.plots ?? 168)),
+                            selected: Boolean(f.selected),
+                            seedId: f.seedId || 'ajo'
+                        }))
+                        : cloneDefault().fields,
                     seeds: Array.isArray(parsed.seeds) && parsed.seeds.length > 0
                         ? parsed.seeds.map(s => ({
                             id: s.id || ('s_' + Math.random().toString(36).slice(2, 7)),
@@ -474,6 +518,9 @@
         const sprayersTotal = document.getElementById('sprayers-total');
 
         const seedsGrid = document.getElementById('seeds-grid');
+        const fieldsGrid = document.getElementById('fields-grid');
+        const fieldsSelectedSummary = document.getElementById('fields-selected-summary');
+        const applyFieldsBtn = document.getElementById('apply-fields-btn');
         const comboList = document.getElementById('combo-list');
         const comboTotalSeeds = document.getElementById('combo-total-seeds');
         const comboEnergyStatus = document.getElementById('combo-energy-status');
@@ -734,8 +781,9 @@
 
             const ararUnit = getArarCostPerSeed();
             const seedUnit = Math.max(0, Number(target.seedCost || 0));
+            const riegosUnit = Math.max(0, Number(target.riegos || 0));
             const fumigarUnit = Math.max(0, Number(target.fumigar || 0));
-            const tractorUnit = ararUnit + seedUnit;
+            const tractorUnit = ararUnit + seedUnit + riegosUnit;
 
             let usedEnergy = 0;
             let usedTractors = 0;
@@ -746,9 +794,10 @@
                 if (s.id !== seedId) {
                     const q = Math.max(0, Number(s.qty || 0));
                     const sSeed = Math.max(0, Number(s.seedCost || 0));
+                    const sRiegos = Math.max(0, Number(s.riegos || 0));
                     const sFum = Math.max(0, Number(s.fumigar || 0));
                     usedEnergy += q * getSeedTotalCost(s);
-                    usedTractors += q * (ararUnit + sSeed);
+                    usedTractors += q * (ararUnit + sSeed + sRiegos);
                     usedHarvesters += q * sSeed;
                     usedSprayers += q * sFum;
                 }
@@ -781,9 +830,10 @@
             activeSeeds.forEach(s => {
                 const q = Math.max(0, Number(s.qty || 0));
                 const sSeed = Math.max(0, Number(s.seedCost || 0));
+                const sRiegos = Math.max(0, Number(s.riegos || 0));
                 const sFum = Math.max(0, Number(s.fumigar || 0));
                 usedEnergy += q * getSeedTotalCost(s);
-                usedTractors += q * (ararUnit + sSeed);
+                usedTractors += q * (ararUnit + sSeed + sRiegos);
                 usedHarvesters += q * sSeed;
                 usedSprayers += q * sFum;
             });
@@ -807,22 +857,24 @@
                 for (const s of activeSeeds) {
                     const sCost = getSeedTotalCost(s);
                     const sSeed = Math.max(0, Number(s.seedCost || 0));
+                    const sRiegos = Math.max(0, Number(s.riegos || 0));
                     const sFum = Math.max(0, Number(s.fumigar || 0));
 
                     let curE = 0, curT = 0, curH = 0, curS = 0;
                     state.seeds.forEach(x => {
                         const q = Math.max(0, Number(x.qty || 0));
                         const xSeed = Math.max(0, Number(x.seedCost || 0));
+                        const xRiegos = Math.max(0, Number(x.riegos || 0));
                         const xFum = Math.max(0, Number(x.fumigar || 0));
                         curE += q * getSeedTotalCost(x);
-                        curT += q * (ararUnit + xSeed);
+                        curT += q * (ararUnit + xSeed + xRiegos);
                         curH += q * xSeed;
                         curS += q * xFum;
                     });
 
                     if (
                         curE + sCost <= state.energy &&
-                        curT + ararUnit + sSeed <= limits.tractors &&
+                        curT + ararUnit + sSeed + sRiegos <= limits.tractors &&
                         curH + sSeed <= limits.harvesters &&
                         curS + sFum <= limits.sprayers
                     ) {
@@ -846,103 +898,206 @@
             autoAdjustSeeds();
         }
 
-        function updateLimitCard(key, used, max, okBarClass) {
+        function updateMachineryCard(key, used, max, barColor) {
             const card = document.getElementById(`limit-card-${key}`);
             const badge = document.getElementById(`limit-badge-${key}`);
             const bar = document.getElementById(`limit-bar-${key}`);
             const text = document.getElementById(`limit-text-${key}`);
             if (!card || !badge || !bar || !text) return;
 
-            const over = used > max;
             const pct = max > 0 ? Math.min(100, (used / max) * 100) : (used > 0 ? 100 : 0);
+            const over = used > max;
+
             bar.style.width = `${pct}%`;
+            bar.className = `h-full transition-all duration-150 ${over ? 'bg-rose-400' : barColor}`;
+            text.textContent = `${used} / ${max} EN`;
 
             if (over) {
-                card.className = 'bg-rose-950/50 border border-rose-500/50 rounded-xl p-3 space-y-1.5 transition';
+                badge.textContent = `+${used - max}`;
                 badge.className = 'text-rose-400';
-                badge.textContent = `Excedido (+${used - max})`;
-                bar.className = 'h-full bg-rose-500 transition-all duration-150';
+                card.className = 'bg-rose-950/40 border border-rose-500/40 rounded-xl p-3 space-y-1.5 transition';
             } else {
-                const remainingRatio = max > 0 ? (max - used) / max : 0;
-                if (remainingRatio < 0.25) {
-                    card.className = 'bg-rose-950/35 border border-rose-500/40 rounded-xl p-3 space-y-1.5 transition';
-                    badge.className = 'text-rose-400';
-                    badge.textContent = 'Crítico';
-                    bar.className = 'h-full bg-rose-500 transition-all duration-150';
-                } else if (remainingRatio < 0.5) {
-                    card.className = 'bg-amber-950/30 border border-amber-500/40 rounded-xl p-3 space-y-1.5 transition';
-                    badge.className = 'text-amber-300';
-                    badge.textContent = 'Medio';
-                    bar.className = 'h-full bg-amber-400 transition-all duration-150';
-                } else {
-                    card.className = 'bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition';
-                    badge.className = 'text-emerald-400';
-                    badge.textContent = 'OK';
-                    bar.className = 'h-full bg-emerald-400 transition-all duration-150';
-                }
+                badge.textContent = 'OK';
+                badge.className = 'text-emerald-400';
+                card.className = 'bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition';
             }
-            text.textContent = `${used} / ${max} Energía`;
         }
 
         function updateComboSummary() {
-            let totalSeeds = 0;
-            let sumSeed = 0;
-            let sumArar = 0;
-            let sumRegar = 0;
-            let sumFumigar = 0;
             const ararUnit = getArarCostPerSeed();
+            let totalSeeds = 0;
+            let totalSeedCost = 0;
+            let totalArarCost = 0;
+            let totalRegarCost = 0;
+            let totalFumigarCost = 0;
 
             state.seeds.forEach(s => {
                 const q = Math.max(0, Number(s.qty || 0));
                 totalSeeds += q;
-                sumSeed += q * Number(s.seedCost || 0);
-                sumArar += q * ararUnit;
-                sumRegar += q * Number(s.riegos || 0);
-                sumFumigar += q * Number(s.fumigar || 0);
+                totalSeedCost += q * Math.max(0, Number(s.seedCost || 0));
+                totalArarCost += q * ararUnit;
+                totalRegarCost += q * Math.max(0, Number(s.riegos || 0));
+                totalFumigarCost += q * Math.max(0, Number(s.fumigar || 0));
             });
 
-            const totalUsed = sumSeed + sumArar + sumRegar + sumFumigar;
-            const diff = state.energy - totalUsed;
-            const over = totalUsed > state.energy;
+            const totalEnergyUsed = totalSeedCost + totalArarCost + totalRegarCost + totalFumigarCost;
+            const limits = getMachineryTotals();
+            const tractorsUsed = totalArarCost + totalSeedCost + totalRegarCost;
+            const harvestersUsed = totalSeedCost;
+            const sprayersUsed = totalFumigarCost;
 
             comboTotalSeeds.textContent = totalSeeds;
-            lblSeed.textContent = sumSeed;
-            lblArar.textContent = sumArar;
-            lblRegar.textContent = sumRegar;
-            lblFumigar.textContent = sumFumigar;
+            lblSeed.textContent = totalSeedCost;
+            lblArar.textContent = totalArarCost;
+            lblRegar.textContent = totalRegarCost;
+            lblFumigar.textContent = totalFumigarCost;
 
-            const limits = getMachineryTotals();
-            const overAny =
-                (sumArar + sumSeed) > limits.tractors ||
-                sumSeed > limits.harvesters ||
-                sumFumigar > limits.sprayers;
+            const barBase = Math.max(totalEnergyUsed, state.energy, 1);
+            segSeed.style.width = `${(totalSeedCost / barBase) * 100}%`;
+            segArar.style.width = `${(totalArarCost / barBase) * 100}%`;
+            segRegar.style.width = `${(totalRegarCost / barBase) * 100}%`;
+            segFumigar.style.width = `${(totalFumigarCost / barBase) * 100}%`;
 
-            if (overAny) {
-                comboEnergyStatus.textContent = `${totalUsed} ⚡ (Excedido en alguna herramienta)`;
+            updateMachineryCard('tractors', tractorsUsed, limits.tractors, 'bg-emerald-400');
+            updateMachineryCard('harvesters', harvestersUsed, limits.harvesters, 'bg-amber-400');
+            updateMachineryCard('sprayers', sprayersUsed, limits.sprayers, 'bg-sky-400');
+
+            const overTractors = tractorsUsed > limits.tractors;
+            const overHarvesters = harvestersUsed > limits.harvesters;
+            const overSprayers = sprayersUsed > limits.sprayers;
+
+            if (overTractors || overHarvesters || overSprayers) {
+                comboEnergyStatus.textContent = `${totalEnergyUsed} ⚡ (¡Excede límite!)`;
                 comboEnergyStatus.className = 'font-bold text-rose-400';
-                comboHint.textContent = 'Revisa las tarjetas rojas abajo para ver qué herramienta superó su energía.';
+                const msgs = [];
+                if (overTractors) msgs.push('Tractores');
+                if (overHarvesters) msgs.push('Cosechadoras');
+                if (overSprayers) msgs.push('Fumigadoras');
+                comboHint.textContent = `Te faltan cuadros de energía en: ${msgs.join(', ')}.`;
+                comboHint.className = 'text-[11px] text-rose-300 font-semibold';
             } else {
-                comboEnergyStatus.textContent = `${totalUsed} ⚡ en uso`;
+                comboEnergyStatus.textContent = `${totalEnergyUsed} / ${state.energy} ⚡`;
                 comboEnergyStatus.className = 'font-bold text-emerald-300';
-                comboHint.textContent = totalSeeds === 0
-                    ? 'Usa los botones +10, +50 o Máx para armar tu siembra rápidamente.'
-                    : `Plan listo: puedes sembrar ${totalSeeds} semillas dentro de los límites de tu maquinaria.`;
+                comboHint.textContent = 'Todo dentro del límite de energía de tu maquinaria.';
+                comboHint.className = 'text-[11px] text-emerald-200/75';
             }
+        }
 
-            const base = totalUsed > 0 ? Math.max(totalUsed, state.energy || 1) : 1;
-            segSeed.className = `h-full ${overAny ? 'bg-rose-500' : 'bg-emerald-400'} transition-all duration-150`;
-            segSeed.style.width = `${(sumSeed / base) * 100}%`;
-            segArar.style.width = `${(sumArar / base) * 100}%`;
-            segRegar.style.width = `${(sumRegar / base) * 100}%`;
-            segFumigar.style.width = `${(sumFumigar / base) * 100}%`;
+        function updateFieldsSummary() {
+            const totalPlots = (state.fields || []).reduce((acc, f) => acc + (f.selected ? Math.max(0, Number(f.plots || 0)) : 0), 0);
+            const count = (state.fields || []).filter(f => f.selected).length;
+            if (fieldsSelectedSummary) {
+                fieldsSelectedSummary.textContent = `${count} ${count === 1 ? 'campo' : 'campos'} · ${totalPlots} cuadros`;
+            }
+        }
 
-            updateLimitCard('tractors', sumArar + sumSeed, limits.tractors, 'bg-emerald-400');
-            updateLimitCard('harvesters', sumSeed, limits.harvesters, 'bg-amber-400');
-            updateLimitCard('sprayers', sumFumigar, limits.sprayers, 'bg-sky-400');
+        function renderFieldsGrid() {
+            if (!fieldsGrid) return;
+            fieldsGrid.innerHTML = '';
+            const seedOptionsHtml = state.seeds.map(s => `<option value="${s.id}">${s.emoji} ${s.name}</option>`).join('');
+
+            state.fields.forEach(field => {
+                // Asegurar que la semilla seleccionada exista
+                if (!state.seeds.some(s => s.id === field.seedId) && state.seeds.length > 0) {
+                    field.seedId = state.seeds[0].id;
+                }
+                const card = document.createElement('div');
+                card.className = `rounded-xl p-2.5 border transition space-y-2 ${
+                    field.selected
+                        ? 'bg-emerald-950/50 border-emerald-400/50'
+                        : 'bg-forest-900/60 border-emerald-500/15'
+                }`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" ${field.selected ? 'checked' : ''} data-field-toggle="${field.id}"
+                                class="w-4 h-4 rounded accent-emerald-400 cursor-pointer">
+                            <span class="text-xs font-bold text-white">${field.name}</span>
+                        </label>
+                        <span class="text-[11px] font-bold text-emerald-200 bg-forest-950/80 border border-emerald-500/20 rounded-lg px-2 py-0.5 select-none">
+                            ${field.plots} c.
+                        </span>
+                    </div>
+                    <select data-field-seed="${field.id}"
+                        class="w-full bg-forest-950/80 border border-emerald-500/20 rounded-lg px-2 py-1 text-[11px] font-semibold text-white outline-none focus:border-emerald-400">
+                        ${seedOptionsHtml}
+                    </select>
+                `;
+                const selectEl = card.querySelector(`[data-field-seed="${field.id}"]`);
+                if (selectEl) selectEl.value = field.seedId;
+                fieldsGrid.appendChild(card);
+            });
+
+            fieldsGrid.querySelectorAll('[data-field-toggle]').forEach(chk => {
+                chk.addEventListener('change', (e) => {
+                    const id = Number(e.currentTarget.getAttribute('data-field-toggle'));
+                    const f = state.fields.find(x => x.id === id);
+                    if (!f) return;
+                    const wasSelected = f.selected;
+                    f.selected = e.currentTarget.checked;
+
+                    const seed = state.seeds.find(s => s.id === f.seedId);
+                    const plots = Math.max(0, Number(f.plots || 0));
+                    if (seed && plots > 0) {
+                        if (!wasSelected && f.selected) {
+                            seed.qty = Math.max(0, Number(seed.qty || 0)) + plots;
+                        } else if (wasSelected && !f.selected) {
+                            seed.qty = Math.max(0, Number(seed.qty || 0) - plots);
+                        }
+                    }
+
+                    saveState();
+                    renderFieldsGrid();
+                    renderComboList();
+                    updateComboSummary();
+                });
+            });
+
+            fieldsGrid.querySelectorAll('[data-field-seed]').forEach(sel => {
+                sel.addEventListener('change', (e) => {
+                    const id = Number(e.currentTarget.getAttribute('data-field-seed'));
+                    const f = state.fields.find(x => x.id === id);
+                    if (!f) return;
+                    const oldSeedId = f.seedId;
+                    const newSeedId = e.currentTarget.value;
+                    f.seedId = newSeedId;
+
+                    if (f.selected && oldSeedId !== newSeedId) {
+                        const plots = Math.max(0, Number(f.plots || 0));
+                        const oldSeed = state.seeds.find(s => s.id === oldSeedId);
+                        const newSeed = state.seeds.find(s => s.id === newSeedId);
+                        if (oldSeed) oldSeed.qty = Math.max(0, Number(oldSeed.qty || 0) - plots);
+                        if (newSeed) newSeed.qty = Math.max(0, Number(newSeed.qty || 0) + plots);
+                        renderComboList();
+                        updateComboSummary();
+                    }
+
+                    saveState();
+                });
+            });
+
+            updateFieldsSummary();
+        }
+
+        function applySelectedFieldsToPlan() {
+            const selectedFields = state.fields.filter(f => f.selected && Number(f.plots || 0) > 0);
+            if (selectedFields.length === 0) return;
+
+            selectedFields.forEach(f => {
+                const seed = state.seeds.find(s => s.id === f.seedId);
+                if (seed) {
+                    seed.qty = Math.max(0, Number(seed.qty || 0)) + Math.max(0, Number(f.plots || 0));
+                }
+            });
+
+            saveState();
+            renderComboList();
+            updateComboSummary();
         }
 
         function renderAll() {
             syncTopControls();
+            renderFieldsGrid();
             renderSeedsGrid();
             renderComboList();
             updateComboSummary();
@@ -991,6 +1146,10 @@
             saveState();
             renderComboList();
             updateComboSummary();
+        });
+
+        applyFieldsBtn.addEventListener('click', () => {
+            applySelectedFieldsToPlan();
         });
 
         resetBtn.addEventListener('click', () => {
