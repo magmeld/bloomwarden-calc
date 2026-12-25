@@ -113,321 +113,357 @@
                 </div>
             </div>
 
-            <!-- Tarjetas de Maquinaria -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Arar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-forest-950/60 border border-emerald-500/15 rounded-2xl p-3">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="arar-enabled" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-400 cursor-pointer">
+                    <span class="text-sm font-bold text-white">Incluir costo de Arar</span>
+                </label>
+                <label class="flex items-center gap-2 text-xs text-emerald-300/80 font-semibold">
+                    <span>⚡ por cuadro:</span>
+                    <input id="arar-cost" type="number" min="0" value="1"
+                        class="w-16 bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1 text-center text-sm font-bold text-white outline-none focus:border-emerald-400">
+                </label>
+            </div>
+
+            <!-- Maquinaria -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <!-- Tractores -->
-                <div class="bg-forest-950/60 border border-emerald-500/20 rounded-2xl p-3.5 space-y-2.5">
+                <div class="bg-forest-950/60 border border-emerald-500/20 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-bold text-white">🚜 Tractores</span>
-                        <span id="tractors-total" class="text-xs font-bold text-emerald-300">3330 Energía</span>
+                        <span class="text-sm font-bold text-emerald-300">🚜 Tractores</span>
+                        <span id="tractors-total" class="text-xs font-extrabold text-white bg-emerald-500/20 px-2.5 py-0.5 rounded-full">0 Energía</span>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                    <div class="grid grid-cols-2 gap-2 text-xs">
                         <label class="space-y-1">
-                            <span class="text-emerald-300/75 block font-semibold">Tractor 1</span>
+                            <span class="text-emerald-300/70 block">Tractor 1</span>
                             <input id="tractor1-energy" type="number" min="0" value="1665"
-                                class="w-full bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-emerald-400">
+                                class="w-full bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1.5 text-center font-bold text-white outline-none focus:border-emerald-400">
                         </label>
                         <label class="space-y-1">
-                            <span class="text-emerald-300/75 block font-semibold">Tractor 2</span>
+                            <span class="text-emerald-300/70 block">Tractor 2</span>
                             <input id="tractor2-energy" type="number" min="0" value="1665"
-                                class="w-full bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-emerald-400">
+                                class="w-full bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1.5 text-center font-bold text-white outline-none focus:border-emerald-400">
                         </label>
                     </div>
                 </div>
 
                 <!-- Cosechadoras -->
-                <div class="bg-forest-950/60 border border-amber-500/20 rounded-2xl p-3.5 space-y-2.5">
+                <div class="bg-forest-950/60 border border-amber-500/20 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-bold text-white">🌾 Cosechadoras</span>
-                        <span id="harvesters-total" class="text-xs font-bold text-amber-300">1010 Energía</span>
+                        <span class="text-sm font-bold text-amber-300">🌾 Cosechadoras</span>
+                        <span id="harvesters-total" class="text-xs font-extrabold text-white bg-amber-500/20 px-2.5 py-0.5 rounded-full">0 Energía</span>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                    <div class="grid grid-cols-2 gap-2 text-xs">
                         <label class="space-y-1">
-                            <span class="text-amber-300/75 block font-semibold">Cosechadora 1</span>
+                            <span class="text-amber-300/70 block">Cosech. 1</span>
                             <input id="harvester1-energy" type="number" min="0" value="505"
-                                class="w-full bg-forest-900 border border-amber-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-amber-400">
+                                class="w-full bg-forest-900 border border-amber-500/25 rounded-xl px-2 py-1.5 text-center font-bold text-white outline-none focus:border-amber-400">
                         </label>
                         <label class="space-y-1">
-                            <span class="text-amber-300/75 block font-semibold">Cosechadora 2</span>
+                            <span class="text-amber-300/70 block">Cosech. 2</span>
                             <input id="harvester2-energy" type="number" min="0" value="505"
-                                class="w-full bg-forest-900 border border-amber-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-amber-400">
+                                class="w-full bg-forest-900 border border-amber-500/25 rounded-xl px-2 py-1.5 text-center font-bold text-white outline-none focus:border-amber-400">
                         </label>
                     </div>
                 </div>
 
                 <!-- Fumigadoras -->
-                <div class="bg-forest-950/60 border border-sky-500/20 rounded-2xl p-3.5 space-y-2.5">
+                <div class="bg-forest-950/60 border border-sky-500/20 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-bold text-white">💧 Fumigadoras</span>
-                        <span id="sprayers-total" class="text-xs font-bold text-sky-300">710 Energía</span>
+                        <span class="text-sm font-bold text-sky-300">🧴 Fumigadoras</span>
+                        <span id="sprayers-total" class="text-xs font-extrabold text-white bg-sky-500/20 px-2.5 py-0.5 rounded-full">0 Energía</span>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                    <div class="grid grid-cols-2 gap-2 text-xs">
                         <label class="space-y-1">
-                            <span class="text-sky-300/75 block font-semibold">Fumigadora 1</span>
+                            <span class="text-sky-300/70 block">Fumig. 1</span>
                             <input id="sprayer1-energy" type="number" min="0" value="355"
-                                class="w-full bg-forest-900 border border-sky-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-sky-400">
+                                class="w-full bg-forest-900 border border-sky-500/25 rounded-xl px-2 py-1.5 text-center font-bold text-white outline-none focus:border-sky-400">
                         </label>
                         <label class="space-y-1">
-                            <span class="text-sky-300/75 block font-semibold">Fumigadora 2</span>
+                            <span class="text-sky-300/70 block">Fumig. 2</span>
                             <input id="sprayer2-energy" type="number" min="0" value="355"
-                                class="w-full bg-forest-900 border border-sky-500/25 rounded-xl px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-sky-400">
+                                class="w-full bg-forest-900 border border-sky-500/25 rounded-xl px-2 py-1.5 text-center font-bold text-white outline-none focus:border-sky-400">
                         </label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Opción global de Arar -->
-            <div class="bg-forest-950/60 border border-emerald-500/15 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-3">
-                    <label class="flex items-center gap-3 cursor-pointer select-none">
-                        <input id="arar-enabled" type="checkbox" class="w-5 h-5 rounded accent-emerald-400 cursor-pointer">
-                        <div>
-                            <span class="text-sm font-bold text-white block">⛏️ Incluir Arar por parcela</span>
-                            <span class="text-[11px] text-emerald-300/70">Desmárcalo si la tierra ya está arada.</span>
-                        </div>
-                    </label>
-                    <label class="flex items-center gap-1.5 bg-forest-900 border border-emerald-500/25 rounded-xl px-2.5 py-1 text-xs">
-                        <span class="text-emerald-300/80 font-semibold">Costo:</span>
-                        <input id="arar-cost" type="number" min="0" value="1"
-                            class="w-12 bg-transparent text-center font-bold text-white outline-none">
-                        <span class="text-emerald-300">⚡</span>
-                    </label>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="distribute-max-btn" type="button"
-                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 transition active:scale-95">
-                        Repartir Máx
-                    </button>
-                    <button id="auto-fit-btn" type="button"
-                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 transition active:scale-95">
-                        Auto-ajustar
-                    </button>
-                    <button id="clear-combo-btn" type="button"
-                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 border border-emerald-500/20 transition active:scale-95">
-                        Limpiar cantidades
-                    </button>
-                </div>
-            </div>
-
-            <!-- Panel de Campos 1 al 6 -->
-            <div class="bg-forest-950/60 border border-emerald-500/20 rounded-2xl p-4 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                            <span>🗺️</span> Campos de Siembra (1 - 6)
-                        </h3>
-                        <p class="text-[11px] text-emerald-300/75">
-                            Selecciona los campos donde vas a sembrar, elige la semilla y ajusta sus cuadros para sumarlos a tu plan.
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span id="fields-selected-summary" class="text-[11px] font-bold text-emerald-300 bg-forest-900 border border-emerald-500/25 rounded-xl px-2.5 py-1">
-                            0 cuadros seleccionados
-                        </span>
-                        <button id="apply-fields-btn" type="button"
-                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-forest-950 transition active:scale-95">
-                            + Sumar a la siembra
-                        </button>
-                    </div>
-                </div>
-                <div id="fields-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-            </div>
-
-            <!-- Lista de filas de combinación -->
-            <div id="combo-list" class="space-y-2.5"></div>
-
-            <!-- Resumen y barra de progreso -->
-            <div class="bg-forest-950/70 border border-emerald-500/20 rounded-2xl p-4 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <span class="font-semibold text-emerald-100">
-                        Total semillas: <strong id="combo-total-seeds" class="text-white">0</strong>
-                    </span>
-                    <span id="combo-energy-status" class="font-bold text-emerald-300">
-                        0 ⚡ en total
-                    </span>
-                </div>
-                <p id="combo-hint" class="text-[11px] text-emerald-200/75">
-                    Revisa abajo la energía disponible de cada herramienta por separado.
-                </p>
-
-                <!-- Barra segmentada -->
-                <div class="w-full h-3.5 bg-forest-800 rounded-full overflow-hidden flex">
-                    <div id="seg-seed" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
-                    <div id="seg-arar" class="h-full bg-amber-400 transition-all duration-150" style="width: 0%"></div>
-                    <div id="seg-regar" class="h-full bg-sky-400 transition-all duration-150" style="width: 0%"></div>
-                    <div id="seg-fumigar" class="h-full bg-purple-400 transition-all duration-150" style="width: 0%"></div>
-                </div>
-
-                <!-- Leyenda -->
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold">
-                    <span class="flex items-center gap-1.5 text-emerald-300">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                        Sembrar: <strong id="lbl-seed" class="text-white">0</strong>
-                    </span>
-                    <span class="flex items-center gap-1.5 text-amber-300">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                        Arar: <strong id="lbl-arar" class="text-white">0</strong>
-                    </span>
-                    <span class="flex items-center gap-1.5 text-sky-300">
-                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-                        Riegos: <strong id="lbl-regar" class="text-white">0</strong>
-                    </span>
-                    <span class="flex items-center gap-1.5 text-purple-300">
-                        <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
-                        Fumigar: <strong id="lbl-fumigar" class="text-white">0</strong>
-                    </span>
-                </div>
-
-                <!-- Control de límites por maquinaria -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-emerald-500/15">
-                    <!-- Tractores: Arar + Sembrar + Riegos -->
-                    <div id="limit-card-tractors" class="bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition">
-                        <div class="flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-emerald-200">🚜 Tractores (Arar + Sem + Riegos)</span>
-                            <span id="limit-badge-tractors" class="text-emerald-400">OK</span>
-                        </div>
-                        <div class="w-full h-2 bg-forest-800 rounded-full overflow-hidden">
-                            <div id="limit-bar-tractors" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
-                        </div>
-                        <div id="limit-text-tractors" class="text-[11px] text-emerald-200/80 font-medium">0 / 3330 EN</div>
-                    </div>
-
-                    <!-- Cosechadoras: Cosechar -->
-                    <div id="limit-card-harvesters" class="bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition">
-                        <div class="flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-amber-200">🌾 Cosechadoras (Cosechar)</span>
-                            <span id="limit-badge-harvesters" class="text-emerald-400">OK</span>
-                        </div>
-                        <div class="w-full h-2 bg-forest-800 rounded-full overflow-hidden">
-                            <div id="limit-bar-harvesters" class="h-full bg-amber-400 transition-all duration-150" style="width: 0%"></div>
-                        </div>
-                        <div id="limit-text-harvesters" class="text-[11px] text-emerald-200/80 font-medium">0 / 1010 EN</div>
-                    </div>
-
-                    <!-- Fumigadoras: Fumigar -->
-                    <div id="limit-card-sprayers" class="bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition">
-                        <div class="flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-sky-200">💧 Fumigadoras (Fumigar)</span>
-                            <span id="limit-badge-sprayers" class="text-emerald-400">OK</span>
-                        </div>
-                        <div class="w-full h-2 bg-forest-800 rounded-full overflow-hidden">
-                            <div id="limit-bar-sprayers" class="h-full bg-sky-400 transition-all duration-150" style="width: 0%"></div>
-                        </div>
-                        <div id="limit-text-sprayers" class="text-[11px] text-emerald-200/80 font-medium">0 / 710 EN</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Calculadora Rápida por Semilla -->
-        <section class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Panel de Campos -->
+        <section class="bg-forest-900/70 backdrop-blur-md border border-emerald-500/20 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                        <span>🌿</span> Mis Semillas (Cálculo Individual)
+                        <span>🗺️</span> Tus Campos
                     </h2>
-                    <p class="text-xs text-emerald-300/75">
-                        Edita el costo de sembrar, riegos o fumigar de cada cultivo.
+                    <p id="fields-selected-summary" class="text-xs text-emerald-300/75 mt-0.5">0 campos · 0 cuadros</p>
+                </div>
+                <button id="apply-fields-btn" type="button"
+                    class="px-4 py-2 rounded-2xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 transition active:scale-95">
+                    + Sumar campos al plan
+                </button>
+            </div>
+            <div id="fields-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        </section>
+
+        <!-- Plan / Combinación -->
+        <section class="bg-forest-900/70 backdrop-blur-md border border-emerald-500/20 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <span>🧮</span> Plan de Siembra
+                    </h2>
+                    <p class="text-xs text-emerald-300/75 mt-0.5">
+                        Total: <span id="combo-total-seeds" class="font-bold text-white">0</span> semillas ·
+                        <span id="combo-energy-status" class="font-bold text-emerald-300">0 / 0 ⚡</span>
                     </p>
                 </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="distribute-max-btn" type="button"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 transition active:scale-95">
+                        Repartir Máx
+                    </button>
+                    <button id="auto-fit-btn" type="button"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 transition active:scale-95">
+                        Auto-ajustar
+                    </button>
+                    <button id="clear-combo-btn" type="button"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 transition active:scale-95">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <div class="w-full h-3 bg-forest-950 rounded-full overflow-hidden flex border border-emerald-500/15">
+                <div id="seg-seed" class="h-full bg-emerald-400 transition-all duration-200" style="width:0%"></div>
+                <div id="seg-arar" class="h-full bg-amber-400 transition-all duration-200" style="width:0%"></div>
+                <div id="seg-regar" class="h-full bg-sky-400 transition-all duration-200" style="width:0%"></div>
+                <div id="seg-fumigar" class="h-full bg-purple-400 transition-all duration-200" style="width:0%"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 text-[11px] font-semibold">
+                <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Sembrar: <span id="lbl-seed" class="text-white">0</span></span>
+                <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Arar: <span id="lbl-arar" class="text-white">0</span></span>
+                <span class="flex items-center gap-1.5 text-sky-300"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>Regar: <span id="lbl-regar" class="text-white">0</span></span>
+                <span class="flex items-center gap-1.5 text-purple-300"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>Fumigar: <span id="lbl-fumigar" class="text-white">0</span></span>
+            </div>
+
+            <p id="combo-hint" class="text-[11px] text-emerald-200/75">Todo dentro del límite de energía de tu maquinaria.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div id="limit-card-tractors" class="bg-forest-900/70 border border-emerald-500/20 rounded-xl p-3 space-y-1.5 transition">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span class="text-emerald-300">🚜 Tractores</span>
+                        <span id="limit-text-tractors" class="text-[11px] font-extrabold text-white bg-emerald-500/20 px-2.5 py-0.5 rounded-full">0 / 0 Energía</span>
+                    </div>
+                    <div class="w-full h-2 bg-forest-950 rounded-full overflow-hidden">
+                        <div id="limit-bar-tractors" class="h-full bg-emerald-400 transition-all duration-150" style="width:0%"></div>
+                    </div>
+                    <div class="flex items-center justify-end">
+                        <span id="limit-badge-tractors" class="text-[10px] font-bold text-emerald-400">OK</span>
+                    </div>
+                </div>
+                <div id="limit-card-harvesters" class="bg-forest-900/70 border border-amber-500/20 rounded-xl p-3 space-y-1.5 transition">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span class="text-amber-300">🌾 Cosechadoras</span>
+                        <span id="limit-text-harvesters" class="text-[11px] font-extrabold text-white bg-amber-500/20 px-2.5 py-0.5 rounded-full">0 / 0 Energía</span>
+                    </div>
+                    <div class="w-full h-2 bg-forest-950 rounded-full overflow-hidden">
+                        <div id="limit-bar-harvesters" class="h-full bg-amber-400 transition-all duration-150" style="width:0%"></div>
+                    </div>
+                    <div class="flex items-center justify-end">
+                        <span id="limit-badge-harvesters" class="text-[10px] font-bold text-emerald-400">OK</span>
+                    </div>
+                </div>
+                <div id="limit-card-sprayers" class="bg-forest-900/70 border border-sky-500/20 rounded-xl p-3 space-y-1.5 transition">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span class="text-sky-300">🧴 Fumigadoras</span>
+                        <span id="limit-text-sprayers" class="text-[11px] font-extrabold text-white bg-sky-500/20 px-2.5 py-0.5 rounded-full">0 / 0 Energía</span>
+                    </div>
+                    <div class="w-full h-2 bg-forest-950 rounded-full overflow-hidden">
+                        <div id="limit-bar-sprayers" class="h-full bg-sky-400 transition-all duration-150" style="width:0%"></div>
+                    </div>
+                    <div class="flex items-center justify-end">
+                        <span id="limit-badge-sprayers" class="text-[10px] font-bold text-emerald-400">OK</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="combo-list" class="space-y-2"></div>
+        </section>
+
+        <!-- Semillas -->
+        <section class="bg-forest-900/70 backdrop-blur-md border border-emerald-500/20 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <span>🌱</span> Tus Semillas
+                    </h2>
+                    <p class="text-xs text-emerald-300/75 mt-0.5">Edita los costos o agrega nuevos cultivos.</p>
+                </div>
                 <button id="add-seed-btn" type="button"
-                    class="px-4 py-2 rounded-2xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-forest-950 transition shadow-md shadow-emerald-500/20 active:scale-95">
+                    class="px-4 py-2 rounded-2xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-forest-950 transition active:scale-95">
                     + Agregar semilla
                 </button>
             </div>
+            <div id="seeds-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
 
-            <div id="seeds-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <!-- Calculadora de Venta en la Feria -->
+        <section class="bg-forest-900/70 backdrop-blur-md border border-amber-500/25 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <span>🏪</span> Calculadora de Venta en la Feria
+                    </h2>
+                    <p class="text-xs text-emerald-300/75 mt-0.5">
+                        Calcula tu ganancia neta descontando el costo de las semillas y la recarga de energía.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="fair-sell-all-btn" type="button"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 transition active:scale-95">
+                        Vender todo
+                    </button>
+                    <button id="fair-keep-top-btn" type="button"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-400/30 transition active:scale-95">
+                        Guardar Mís/Perf
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <label class="bg-forest-950/60 border border-emerald-500/20 rounded-2xl p-3 space-y-1">
+                    <span class="text-emerald-300/80 font-semibold block">Semillas sembradas</span>
+                    <input id="fair-seed-qty" type="number" min="0" value="720"
+                        class="w-full bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1.5 text-center font-bold text-white outline-none focus:border-amber-400">
+                </label>
+                <label class="bg-forest-950/60 border border-emerald-500/20 rounded-2xl p-3 space-y-1">
+                    <span class="text-emerald-300/80 font-semibold flex items-center gap-1">Precio c/u semilla <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-gradient-to-br from-slate-200 via-slate-300 to-slate-400 border border-slate-500/60 text-[9px] text-slate-700 font-black shadow-sm">●</span></span>
+                    <input id="fair-seed-price" type="number" min="0" step="0.01" value="0.50"
+                        class="w-full bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1.5 text-center font-bold text-white outline-none focus:border-amber-400">
+                </label>
+                <label class="bg-forest-950/60 border border-emerald-500/20 rounded-2xl p-3 space-y-1">
+                    <span class="text-emerald-300/80 font-semibold flex items-center gap-1">Recarga energía <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 border border-amber-600/60 text-[9px] text-amber-900 font-black shadow-sm">●</span></span>
+                    <input id="fair-recharge-cost" type="number" min="0" step="0.01" value="5"
+                        class="w-full bg-forest-900 border border-emerald-500/25 rounded-xl px-2 py-1.5 text-center font-bold text-white outline-none focus:border-amber-400">
+                </label>
+            </div>
+
+            <div id="fair-qualities-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+                <div class="bg-forest-950/70 border border-emerald-500/15 rounded-2xl p-3.5">
+                    <span class="text-[11px] text-emerald-300/70 block">Venta bruta</span>
+                    <span id="fair-gross-total" class="text-lg sm:text-xl font-extrabold text-white">0.00</span>
+                    <span id="fair-units-sold" class="text-[11px] text-emerald-300/70 block">0 unidades</span>
+                </div>
+                <div class="bg-forest-950/70 border border-emerald-500/15 rounded-2xl p-3.5">
+                    <span class="text-[11px] text-emerald-300/70 block">Inversión total</span>
+                    <span id="fair-investment" class="text-lg sm:text-xl font-extrabold text-rose-300">0.00</span>
+                    <span id="fair-investment-detail" class="text-[11px] text-emerald-300/70 block">0.00 sem + 0.00 rec</span>
+                </div>
+                <div class="bg-forest-950/70 border border-emerald-500/15 rounded-2xl p-3.5">
+                    <span class="text-[11px] text-emerald-300/70 block">Profit neto</span>
+                    <span id="fair-net-profit" class="text-lg sm:text-xl font-extrabold text-emerald-400">+0.00</span>
+                    <span id="fair-roi" class="text-[11px] text-emerald-300/70 block">+0.0% retorno</span>
+                </div>
+                <div class="bg-forest-950/70 border border-purple-500/20 rounded-2xl p-3.5">
+                    <span class="text-[11px] text-purple-300/80 block">Valor guardado</span>
+                    <span id="fair-kept-value" class="text-lg sm:text-xl font-extrabold text-purple-300">0.00</span>
+                    <span id="fair-units-kept" class="text-[11px] text-purple-300/70 block">0 unidades</span>
+                </div>
+            </div>
         </section>
 
     </div>
 
     <!-- Modal Agregar Semilla -->
-    <div id="add-seed-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="bg-forest-900 border border-emerald-500/30 rounded-3xl p-6 w-full max-w-sm shadow-2xl space-y-4">
-            <h3 class="text-lg font-bold text-white">Nueva semilla</h3>
-            <div class="space-y-3 text-sm">
-                <div class="space-y-1">
-                    <span class="text-[11px] font-semibold text-emerald-300/80">Cultivos de Bloomwarden (clic para elegir)</span>
-                    <div id="preset-seeds" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1">
-                        <button type="button" data-preset="Trébol|🍀" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🍀 Trébol</button>
-                        <button type="button" data-preset="Ajo|🧄" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🧄 Ajo</button>
-                        <button type="button" data-preset="Judías|🌱" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🌱 Judías</button>
-                        <button type="button" data-preset="Alfalfa|💐" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">💐 Alfalfa</button>
-                        <button type="button" data-preset="Mostaza|🌼" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🌼 Mostaza</button>
-                        <button type="button" data-preset="Papa|🥔" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🥔 Papa</button>
-                        <button type="button" data-preset="Maíz|🌽" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🌽 Maíz</button>
-                        <button type="button" data-preset="Calabaza|🎃" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🎃 Calabaza</button>
-                        <button type="button" data-preset="Col|🥬" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🥬 Col</button>
-                        <button type="button" data-preset="Rábano|Radish" data-emoji="🍒" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🍒 Rábano</button>
-                        <button type="button" data-preset="Pepino|🥒" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🥒 Pepino</button>
-                        <button type="button" data-preset="Nabo|Turnip" data-emoji="🧅" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🧅 Nabo</button>
-                        <button type="button" data-preset="Cebolleta|🌿" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🌿 Cebolleta</button>
-                        <button type="button" data-preset="Guisantes|🫛" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🫛 Guisantes</button>
-                        <button type="button" data-preset="Menta|🌱" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🌱 Menta</button>
-                        <button type="button" data-preset="Manzanilla|🌼" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🌼 Manzanilla</button>
-                        <button type="button" data-preset="Fresa|🍓" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🍓 Fresa</button>
-                        <button type="button" data-preset="Tomate|🍅" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🍅 Tomate</button>
-                        <button type="button" data-preset="Lechuga|🥬" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🥬 Lechuga</button>
-                        <button type="button" data-preset="Espinaca|🍃" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🍃 Espinaca</button>
-                        <button type="button" data-preset="Rúcula|☘️" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">☘️ Rúcula</button>
-                        <button type="button" data-preset="Albahaca|🌿" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🌿 Albahaca</button>
-                        <button type="button" data-preset="Acelga|🥬" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🥬 Acelga</button>
-                        <button type="button" data-preset="Berro|🥦" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-[11px] font-semibold text-emerald-100 transition active:scale-95">🥦 Berro</button>
-                    </div>
-                </div>
-                <label class="block space-y-1">
-                    <span class="text-xs font-semibold text-emerald-300">Nombre</span>
-                    <input id="new-seed-name" type="text" placeholder="Ej. Lavanda"
-                        class="w-full bg-forest-950 border border-emerald-500/30 rounded-xl px-3 py-2 text-white outline-none focus:border-emerald-400">
-                </label>
-                <div class="grid grid-cols-2 gap-3">
-                    <label class="block space-y-1">
-                        <span class="text-xs font-semibold text-emerald-300">Emoji</span>
-                        <input id="new-seed-emoji" type="text" value="🌱"
-                            class="w-full bg-forest-950 border border-emerald-500/30 rounded-xl px-3 py-2 text-center text-white outline-none focus:border-emerald-400">
-                    </label>
-                    <label class="block space-y-1">
-                        <span class="text-xs font-semibold text-emerald-300">⚡ Sembrar</span>
-                        <input id="new-seed-cost" type="number" min="0" value="1"
-                            class="w-full bg-forest-950 border border-emerald-500/30 rounded-xl px-3 py-2 text-center text-white outline-none focus:border-emerald-400">
-                    </label>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <label class="block space-y-1">
-                        <span class="text-xs font-semibold text-sky-300">💧 Riegos</span>
-                        <input id="new-seed-riegos" type="number" min="0" value="1"
-                            class="w-full bg-forest-950 border border-sky-500/30 rounded-xl px-3 py-2 text-center text-white outline-none focus:border-sky-400">
-                    </label>
-                    <label class="block space-y-1">
-                        <span class="text-xs font-semibold text-purple-300">🧴 Fumigar</span>
-                        <input id="new-seed-fumigar" type="number" min="0" value="0"
-                            class="w-full bg-forest-950 border border-purple-500/30 rounded-xl px-3 py-2 text-center text-white outline-none focus:border-purple-400">
-                    </label>
-                </div>
-                <div class="space-y-1">
-                    <span class="text-[11px] font-semibold text-emerald-300/80">Elige un ícono rápido</span>
-                    <div id="emoji-picker" class="flex flex-wrap gap-1.5">
-                        <button type="button" data-emoji="🌱" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🌱</button>
-                        <button type="button" data-emoji="🧄" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🧄</button>
-                        <button type="button" data-emoji="🧅" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🧅</button>
-                        <button type="button" data-emoji="🥕" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🥕</button>
-                        <button type="button" data-emoji="🥔" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🥔</button>
-                        <button type="button" data-emoji="🍅" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🍅</button>
-                        <button type="button" data-emoji="🌽" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🌽</button>
-                        <button type="button" data-emoji="🌾" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🌾</button>
-                        <button type="button" data-emoji="🌿" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🌿</button>
-                        <button type="button" data-emoji="🌼" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🌼</button>
-                        <button type="button" data-emoji="🌻" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🌻</button>
-                        <button type="button" data-emoji="🌷" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🌷</button>
-                        <button type="button" data-emoji="🌹" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🌹</button>
-                        <button type="button" data-emoji="🌶️" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🌶️</button>
-                        <button type="button" data-emoji="🥦" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🥦</button>
-                        <button type="button" data-emoji="🍓" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🍓</button>
-                        <button type="button" data-emoji="🎃" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🎃</button>
-                        <button type="button" data-emoji="🍀" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-emerald-500/25 border border-emerald-500/25 text-base flex items-center justify-center transition active:scale-95">🍀</button>
-                    </div>
+    <div id="add-seed-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-forest-900 border border-emerald-500/30 rounded-3xl p-5 sm:p-6 w-full max-w-md space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <h3 class="text-lg font-extrabold text-white">Nueva semilla</h3>
+
+            <!-- Selector rápido de los 24 cultivos de Bloomwarden -->
+            <div class="space-y-1.5">
+                <span class="text-xs font-semibold text-emerald-300/80 block">Cultivos de Bloomwarden (elige para autocompletar):</span>
+                <div id="preset-seeds" class="flex flex-wrap gap-1.5">
+                    <button type="button" data-preset="Trébol|🍀" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🍀 Trébol</button>
+                    <button type="button" data-preset="Ajo|🧄" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🧄 Ajo</button>
+                    <button type="button" data-preset="Judías|🌱" data-emoji="🌱" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌱 Judías</button>
+                    <button type="button" data-preset="Alfalfa|💐" data-emoji="💐" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">💐 Alfalfa</button>
+                    <button type="button" data-preset="Mostaza|🌼" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌼 Mostaza</button>
+                    <button type="button" data-preset="Papa|🥔" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🥔 Papa</button>
+                    <button type="button" data-preset="Maíz|🌽" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌽 Maíz</button>
+                    <button type="button" data-preset="Calabaza|🎃" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🎃 Calabaza</button>
+                    <button type="button" data-preset="Col|🥬" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🥬 Col</button>
+                    <button type="button" data-preset="Rábano|🌸" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌸 Rábano</button>
+                    <button type="button" data-preset="Pepino|🥒" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🥒 Pepino</button>
+                    <button type="button" data-preset="Nabo|🧅" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🧅 Nabo</button>
+                    <button type="button" data-preset="Cebolleta|🌿" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌿 Cebolleta</button>
+                    <button type="button" data-preset="Guisantes|🍃" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🍃 Guisantes</button>
+                    <button type="button" data-preset="Menta|🌱" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌱 Menta</button>
+                    <button type="button" data-preset="Manzanilla|🌼" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌼 Manzanilla</button>
+                    <button type="button" data-preset="Fresa|🍓" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🍓 Fresa</button>
+                    <button type="button" data-preset="Tomate|🍅" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🍅 Tomate</button>
+                    <button type="button" data-preset="Lechuga|🥬" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🥬 Lechuga</button>
+                    <button type="button" data-preset="Espinaca|🌿" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌿 Espinaca</button>
+                    <button type="button" data-preset="Rúcula|🍀" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🍀 Rúcula</button>
+                    <button type="button" data-preset="Albahaca|🌿" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌿 Albahaca</button>
+                    <button type="button" data-preset="Acelga|🥬" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🥬 Acelga</button>
+                    <button type="button" data-preset="Berro|🌱" class="px-2 py-1 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/20 text-xs">🌱 Berro</button>
                 </div>
             </div>
+
+            <div class="grid grid-cols-4 gap-3">
+                <label class="col-span-3 space-y-1 text-xs">
+                    <span class="text-emerald-300/80 font-semibold block">Nombre</span>
+                    <input id="new-seed-name" type="text" placeholder="Ej. Tomate"
+                        class="w-full bg-forest-950 border border-emerald-500/25 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-400">
+                </label>
+                <label class="space-y-1 text-xs">
+                    <span class="text-emerald-300/80 font-semibold block">Ícono</span>
+                    <input id="new-seed-emoji" type="text" value="🌱"
+                        class="w-full bg-forest-950 border border-emerald-500/25 rounded-xl px-2 py-2 text-center text-sm text-white outline-none focus:border-emerald-400">
+                </label>
+            </div>
+
+            <div id="emoji-picker" class="flex flex-wrap gap-1.5">
+                <button type="button" data-emoji="🌱" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🌱</button>
+                <button type="button" data-emoji="🌿" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🌿</button>
+                <button type="button" data-emoji="🍀" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🍀</button>
+                <button type="button" data-emoji="🌾" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🌾</button>
+                <button type="button" data-emoji="🌼" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🌼</button>
+                <button type="button" data-emoji="💐" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">💐</button>
+                <button type="button" data-emoji="🧄" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🧄</button>
+                <button type="button" data-emoji="🧅" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🧅</button>
+                <button type="button" data-emoji="🥔" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🥔</button>
+                <button type="button" data-emoji="🌽" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🌽</button>
+                <button type="button" data-emoji="🎃" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🎃</button>
+                <button type="button" data-emoji="🥬" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🥬</button>
+                <button type="button" data-emoji="🥒" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🥒</button>
+                <button type="button" data-emoji="🍓" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🍓</button>
+                <button type="button" data-emoji="🍅" class="w-8 h-8 rounded-lg bg-forest-950 hover:bg-forest-800 border border-emerald-500/15 text-base">🍅</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-xs">
+                <label class="space-y-1">
+                    <span class="text-emerald-300/80 font-semibold block">⚡ Sembrar</span>
+                    <input id="new-seed-cost" type="number" min="0" value="1"
+                        class="w-full bg-forest-950 border border-emerald-500/25 rounded-xl px-2 py-2 text-center font-bold text-white outline-none focus:border-emerald-400">
+                </label>
+                <label class="space-y-1">
+                    <span class="text-sky-300/80 font-semibold block">💧 Riegos</span>
+                    <input id="new-seed-riegos" type="number" min="0" value="1"
+                        class="w-full bg-forest-950 border border-sky-500/25 rounded-xl px-2 py-2 text-center font-bold text-white outline-none focus:border-sky-400">
+                </label>
+                <label class="space-y-1">
+                    <span class="text-purple-300/80 font-semibold block">🧴 Fumigar</span>
+                    <input id="new-seed-fumigar" type="number" min="0" value="0"
+                        class="w-full bg-forest-950 border border-purple-500/25 rounded-xl px-2 py-2 text-center font-bold text-white outline-none focus:border-purple-400">
+                </label>
+            </div>
+
             <div class="flex items-center justify-end gap-2 pt-2">
                 <button id="cancel-add-seed" type="button"
                     class="px-4 py-2 rounded-xl text-xs font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 transition">
@@ -435,7 +471,7 @@
                 </button>
                 <button id="confirm-add-seed" type="button"
                     class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-forest-950 transition">
-                    Guardar
+                    Guardar semilla
                 </button>
             </div>
         </div>
@@ -469,7 +505,21 @@
                 { id: 'ajo', name: 'Ajo', emoji: '🧄', seedCost: 1, riegos: 2, fumigar: 0, qty: 0, selected: true },
                 { id: 'mostaza', name: 'Mostaza', emoji: '🌿', seedCost: 1, riegos: 1, fumigar: 1, qty: 0, selected: true },
                 { id: 'manzanilla', name: 'Manzanilla', emoji: '🌼', seedCost: 1, riegos: 1, fumigar: 0, qty: 0, selected: true }
-            ]
+            ],
+            fair: {
+                seedQty: 720,
+                seedPrice: 0.50,
+                rechargeCost: 5,
+                qualities: [
+                    { id: 'mistica', name: 'Mística', price: 1.96, qty: 14, sell: true, color: 'text-purple-300' },
+                    { id: 'perfecta', name: 'Perfecta', price: 1.39, qty: 300, sell: true, color: 'text-amber-300' },
+                    { id: 'excelente', name: 'Excelente', price: 1.05, qty: 340, sell: true, color: 'text-sky-300' },
+                    { id: 'buena', name: 'Buena', price: 0.82, qty: 378, sell: true, color: 'text-emerald-300' },
+                    { id: 'regular', name: 'Regular', price: 0.71, qty: 440, sell: true, color: 'text-emerald-100' },
+                    { id: 'mala', name: 'Mala', price: 0.54, qty: 0, sell: true, color: 'text-orange-300' },
+                    { id: 'podrida', name: 'Podrida', price: 0.37, qty: 0, sell: false, color: 'text-rose-300' }
+                ]
+            }
         };
 
         let state = loadState();
@@ -516,7 +566,15 @@
                             qty: Number(s.qty ?? 0),
                             selected: s.selected !== false
                         }))
-                        : cloneDefault().seeds
+                        : cloneDefault().seeds,
+                    fair: parsed.fair && Array.isArray(parsed.fair.qualities)
+                        ? {
+                            seedQty: Number(parsed.fair.seedQty ?? 720),
+                            seedPrice: Number(parsed.fair.seedPrice ?? 0.50),
+                            rechargeCost: Number(parsed.fair.rechargeCost ?? 5),
+                            qualities: parsed.fair.qualities
+                        }
+                        : cloneDefault().fair
                 };
             } catch {
                 return cloneDefault();
@@ -596,24 +654,130 @@
         const cancelAddSeed = document.getElementById('cancel-add-seed');
         const confirmAddSeed = document.getElementById('confirm-add-seed');
 
-        function syncTopControls() {
-            const totals = getMachineryTotals();
-            state.energy = totals.total;
+        // Referencias DOM Feria
+        const fairSeedQty = document.getElementById('fair-seed-qty');
+        const fairSeedPrice = document.getElementById('fair-seed-price');
+        const fairRechargeCost = document.getElementById('fair-recharge-cost');
+        const fairQualitiesList = document.getElementById('fair-qualities-list');
+        const fairSellAllBtn = document.getElementById('fair-sell-all-btn');
+        const fairKeepTopBtn = document.getElementById('fair-keep-top-btn');
+        const fairGrossTotal = document.getElementById('fair-gross-total');
+        const fairUnitsSold = document.getElementById('fair-units-sold');
+        const fairInvestment = document.getElementById('fair-investment');
+        const fairInvestmentDetail = document.getElementById('fair-investment-detail');
+        const fairNetProfit = document.getElementById('fair-net-profit');
+        const fairRoi = document.getElementById('fair-roi');
+        const fairKeptValue = document.getElementById('fair-kept-value');
+        const fairUnitsKept = document.getElementById('fair-units-kept');
 
-            ararEnabled.checked = state.ararEnabled;
-            ararCost.value = state.ararCost;
+        function renderFairCalculator() {
+            if (!fairQualitiesList || !state.fair) return;
+            fairSeedQty.value = state.fair.seedQty;
+            fairSeedPrice.value = state.fair.seedPrice;
+            fairRechargeCost.value = state.fair.rechargeCost;
 
-            tractor1Energy.value = state.machinery.tractor1Energy;
-            tractor2Energy.value = state.machinery.tractor2Energy;
-            tractorsTotal.textContent = `${totals.tractors} Energía`;
+            fairQualitiesList.innerHTML = '';
+            state.fair.qualities.forEach(q => {
+                const sub = (Math.max(0, Number(q.price || 0)) * Math.max(0, Number(q.qty || 0))).toFixed(2);
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-3 border transition space-y-2 ${
+                    q.sell
+                        ? 'bg-forest-950/70 border-amber-500/25'
+                        : 'bg-forest-950/35 border-emerald-500/10 opacity-75'
+                }`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" ${q.sell ? 'checked' : ''} data-fair-sell="${q.id}"
+                                class="w-4 h-4 rounded accent-amber-400 cursor-pointer">
+                            <span class="text-xs font-bold ${q.color || 'text-white'}">${q.name}</span>
+                        </label>
+                        <span id="fair-sub-${q.id}" class="text-xs font-bold text-white">${sub}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <label class="space-y-0.5">
+                            <span class="text-emerald-300/70 flex items-center gap-1">Precio <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-gradient-to-br from-slate-200 via-slate-300 to-slate-400 border border-slate-500/60 text-[8px] text-slate-700 font-black shadow-sm">●</span></span>
+                            <input type="number" min="0" step="0.01" value="${q.price}" data-fair-price="${q.id}"
+                                class="w-full bg-forest-900 border border-emerald-500/20 rounded-lg px-2 py-1 text-center font-bold text-white outline-none focus:border-amber-400">
+                        </label>
+                        <label class="space-y-0.5">
+                            <span class="text-emerald-300/70 block">Cantidad</span>
+                            <input type="number" min="0" value="${q.qty}" data-fair-qty="${q.id}"
+                                class="w-full bg-forest-900 border border-emerald-500/20 rounded-lg px-2 py-1 text-center font-bold text-white outline-none focus:border-amber-400">
+                        </label>
+                    </div>
+                `;
+                fairQualitiesList.appendChild(card);
+            });
 
-            harvester1Energy.value = state.machinery.harvester1Energy;
-            harvester2Energy.value = state.machinery.harvester2Energy;
-            harvestersTotal.textContent = `${totals.harvesters} Energía`;
+            fairQualitiesList.querySelectorAll('[data-fair-sell]').forEach(chk => {
+                chk.addEventListener('change', (e) => {
+                    const item = state.fair.qualities.find(x => x.id === e.currentTarget.getAttribute('data-fair-sell'));
+                    if (!item) return;
+                    item.sell = e.currentTarget.checked;
+                    saveState();
+                    renderFairCalculator();
+                });
+            });
 
-            sprayer1Energy.value = state.machinery.sprayer1Energy;
-            sprayer2Energy.value = state.machinery.sprayer2Energy;
-            sprayersTotal.textContent = `${totals.sprayers} Energía`;
+            fairQualitiesList.querySelectorAll('[data-fair-price]').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const item = state.fair.qualities.find(x => x.id === e.currentTarget.getAttribute('data-fair-price'));
+                    if (!item) return;
+                    item.price = Math.max(0, Number(e.currentTarget.value || 0));
+                    saveState();
+                    const subEl = document.getElementById(`fair-sub-${item.id}`);
+                    if (subEl) subEl.textContent = (item.price * Math.max(0, Number(item.qty || 0))).toFixed(2);
+                    updateFairSummary();
+                });
+            });
+
+            fairQualitiesList.querySelectorAll('[data-fair-qty]').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const item = state.fair.qualities.find(x => x.id === e.currentTarget.getAttribute('data-fair-qty'));
+                    if (!item) return;
+                    item.qty = Math.max(0, Number(e.currentTarget.value || 0));
+                    saveState();
+                    const subEl = document.getElementById(`fair-sub-${item.id}`);
+                    if (subEl) subEl.textContent = (Math.max(0, Number(item.price || 0)) * item.qty).toFixed(2);
+                    updateFairSummary();
+                });
+            });
+
+            updateFairSummary();
+        }
+
+        function updateFairSummary() {
+            if (!state.fair) return;
+            let gross = 0, soldUnits = 0, keptValue = 0, keptUnits = 0;
+            state.fair.qualities.forEach(q => {
+                const qty = Math.max(0, Number(q.qty || 0));
+                const price = Math.max(0, Number(q.price || 0));
+                const sub = qty * price;
+                if (q.sell) {
+                    gross += sub;
+                    soldUnits += qty;
+                } else {
+                    keptValue += sub;
+                    keptUnits += qty;
+                }
+            });
+
+            const seedCostTotal = Math.max(0, Number(state.fair.seedQty || 0)) * Math.max(0, Number(state.fair.seedPrice || 0));
+            const recharge = Math.max(0, Number(state.fair.rechargeCost || 0));
+            const investment = seedCostTotal + recharge;
+            const profit = gross - investment;
+            const roi = investment > 0 ? (profit / investment) * 100 : 0;
+
+            fairGrossTotal.textContent = gross.toFixed(2);
+            fairUnitsSold.textContent = `${soldUnits} unidades`;
+            fairInvestment.textContent = investment.toFixed(2);
+            fairInvestmentDetail.textContent = `${seedCostTotal.toFixed(2)} sem + ${recharge.toFixed(2)} rec`;
+            fairNetProfit.textContent = `${profit >= 0 ? '+' : ''}${profit.toFixed(2)}`;
+            fairNetProfit.className = `text-lg sm:text-xl font-extrabold ${profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            fairRoi.textContent = `${roi >= 0 ? '+' : ''}${roi.toFixed(1)}% retorno`;
+            fairKeptValue.textContent = keptValue.toFixed(2);
+            fairUnitsKept.textContent = `${keptUnits} unidades`;
         }
 
         function renderSeedsGrid() {
@@ -962,7 +1126,7 @@
 
             bar.style.width = `${pct}%`;
             bar.className = `h-full transition-all duration-150 ${over ? 'bg-rose-400' : barColor}`;
-            text.textContent = `${used} / ${max} EN`;
+            text.textContent = `${used} / ${max} Energía`;
 
             if (over) {
                 badge.textContent = `+${used - max}`;
@@ -1147,12 +1311,33 @@
             updateComboSummary();
         }
 
+        function syncTopControls() {
+            const totals = getMachineryTotals();
+            state.energy = totals.total;
+
+            ararEnabled.checked = Boolean(state.ararEnabled);
+            ararCost.value = state.ararCost;
+
+            tractor1Energy.value = state.machinery.tractor1Energy;
+            tractor2Energy.value = state.machinery.tractor2Energy;
+            tractorsTotal.textContent = `${totals.tractors} Energía`;
+
+            harvester1Energy.value = state.machinery.harvester1Energy;
+            harvester2Energy.value = state.machinery.harvester2Energy;
+            harvestersTotal.textContent = `${totals.harvesters} Energía`;
+
+            sprayer1Energy.value = state.machinery.sprayer1Energy;
+            sprayer2Energy.value = state.machinery.sprayer2Energy;
+            sprayersTotal.textContent = `${totals.sprayers} Energía`;
+        }
+
         function renderAll() {
             syncTopControls();
             renderFieldsGrid();
             renderSeedsGrid();
             renderComboList();
             updateComboSummary();
+            renderFairCalculator();
         }
 
         // Event listeners de energía y arar
@@ -1203,6 +1388,36 @@
         applyFieldsBtn.addEventListener('click', () => {
             applySelectedFieldsToPlan();
         });
+
+        // Listeners Feria
+        [
+            [fairSeedQty, 'seedQty'],
+            [fairSeedPrice, 'seedPrice'],
+            [fairRechargeCost, 'rechargeCost']
+        ].forEach(([el, key]) => {
+            if (!el) return;
+            el.addEventListener('input', () => {
+                state.fair[key] = Math.max(0, Number(el.value || 0));
+                saveState();
+                updateFairSummary();
+            });
+        });
+
+        if (fairSellAllBtn) {
+            fairSellAllBtn.addEventListener('click', () => {
+                state.fair.qualities.forEach(q => { q.sell = q.id !== 'podrida'; });
+                saveState();
+                renderFairCalculator();
+            });
+        }
+
+        if (fairKeepTopBtn) {
+            fairKeepTopBtn.addEventListener('click', () => {
+                state.fair.qualities.forEach(q => { q.sell = (q.id !== 'mistica' && q.id !== 'perfecta' && q.id !== 'podrida'); });
+                saveState();
+                renderFairCalculator();
+            });
+        }
 
         resetBtn.addEventListener('click', () => {
             state = cloneDefault();
