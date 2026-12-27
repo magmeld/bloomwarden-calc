@@ -220,6 +220,14 @@
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
+                    <button id="chain-plan-btn" type="button"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 transition active:scale-95">
+                        🌼 Cadena Manzanilla
+                    </button>
+                    <button id="chain-lechuga-btn" type="button"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-400/30 transition active:scale-95">
+                        🥬 Cadena Lechuga
+                    </button>
                     <button id="distribute-max-btn" type="button"
                         class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 transition active:scale-95">
                         Repartir Máx
@@ -504,7 +512,7 @@
             seeds: [
                 { id: 'ajo', name: 'Ajo', emoji: '🧄', seedCost: 1, riegos: 2, fumigar: 0, qty: 0, selected: true },
                 { id: 'mostaza', name: 'Mostaza', emoji: '🌿', seedCost: 1, riegos: 1, fumigar: 1, qty: 0, selected: true },
-                { id: 'manzanilla', name: 'Manzanilla', emoji: '🌼', seedCost: 1, riegos: 1, fumigar: 0, qty: 0, selected: true }
+                { id: 'manzanilla', name: 'Manzanilla', emoji: '🌼', seedCost: 1, riegos: 1, fumigar: 1, qty: 0, selected: true }
             ],
             fair: {
                 seedQty: 720,
@@ -601,7 +609,7 @@
             const parts = [`${seed.seedCost} sem`];
             if (state.ararEnabled && state.ararCost > 0) parts.push(`${state.ararCost} arar`);
             if (seed.riegos > 0) parts.push(`${seed.riegos} ${seed.riegos === 1 ? 'riego' : 'riegos'}`);
-            if (seed.fumigar > 0) parts.push(`${seed.fumigar} fum`);
+            parts.push(seed.fumigar > 0 ? `${seed.fumigar} fum` : '0 fum');
             return parts.join(' + ');
         }
 
@@ -646,6 +654,8 @@
         const lblFumigar = document.getElementById('lbl-fumigar');
 
         const resetBtn = document.getElementById('reset-btn');
+        const chainPlanBtn = document.getElementById('chain-plan-btn');
+        const chainLechugaBtn = document.getElementById('chain-lechuga-btn');
         const distributeMaxBtn = document.getElementById('distribute-max-btn');
         const autoFitBtn = document.getElementById('auto-fit-btn');
         const clearComboBtn = document.getElementById('clear-combo-btn');
@@ -786,6 +796,7 @@
                 const totalPerSeed = getSeedTotalCost(seed);
                 const maxPlant = totalPerSeed > 0 ? Math.floor(state.energy / totalPerSeed) : 0;
                 const leftover = totalPerSeed > 0 ? state.energy - (maxPlant * totalPerSeed) : state.energy;
+                const needsFum = Number(seed.fumigar || 0) > 0;
 
                 const card = document.createElement('div');
                 card.className = 'bg-forest-900/75 border border-emerald-500/20 rounded-3xl p-4 sm:p-5 flex flex-col gap-3 shadow-lg';
@@ -794,7 +805,12 @@
                         <div class="flex items-center gap-2.5">
                             <span class="text-2xl">${seed.emoji}</span>
                             <div>
-                                <h3 class="font-bold text-white leading-tight">${seed.name}</h3>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <h3 class="font-bold text-white leading-tight">${seed.name}</h3>
+                                    <span id="card-fum-badge-${seed.id}" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${needsFum ? 'bg-purple-500/20 text-purple-300 border-purple-400/30' : 'bg-forest-950/70 text-emerald-300/60 border-emerald-500/15'}">
+                                        ${needsFum ? `🧴 Fumigar (${seed.fumigar})` : '🧴 Sin fumigar'}
+                                    </span>
+                                </div>
                                 <p id="card-breakdown-${seed.id}" class="text-[11px] text-emerald-300/80">${totalPerSeed} ⚡ c/u (${getBreakdownLabel(seed)})</p>
                             </div>
                         </div>
@@ -849,10 +865,16 @@
                     const totalPerSeed = getSeedTotalCost(s);
                     const maxPlant = totalPerSeed > 0 ? Math.floor(state.energy / totalPerSeed) : 0;
                     const leftover = totalPerSeed > 0 ? state.energy - (maxPlant * totalPerSeed) : state.energy;
+                    const needsFum = Number(s.fumigar || 0) > 0;
                     const breakdownEl = document.getElementById(`card-breakdown-${s.id}`);
+                    const fumBadgeEl = document.getElementById(`card-fum-badge-${s.id}`);
                     const maxEl = document.getElementById(`card-max-${s.id}`);
                     const leftoverEl = document.getElementById(`card-leftover-${s.id}`);
                     if (breakdownEl) breakdownEl.textContent = `${totalPerSeed} ⚡ c/u (${getBreakdownLabel(s)})`;
+                    if (fumBadgeEl) {
+                        fumBadgeEl.textContent = needsFum ? `🧴 Fumigar (${s.fumigar})` : '🧴 Sin fumigar';
+                        fumBadgeEl.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border ${needsFum ? 'bg-purple-500/20 text-purple-300 border-purple-400/30' : 'bg-forest-950/70 text-emerald-300/60 border-emerald-500/15'}`;
+                    }
                     if (maxEl) maxEl.textContent = maxPlant;
                     if (leftoverEl) leftoverEl.textContent = `${leftover} ⚡`;
 
@@ -1114,6 +1136,84 @@
             autoAdjustSeeds();
         }
 
+        function generateChainPlan() {
+            // Asegura que existan Ajo, Mostaza y Manzanilla con los costos reales de la cadena
+            const required = [
+                { id: 'ajo', name: 'Ajo', emoji: '🧄', seedCost: 1, riegos: 2, fumigar: 0 },
+                { id: 'mostaza', name: 'Mostaza', emoji: '🌿', seedCost: 1, riegos: 1, fumigar: 1 },
+                { id: 'manzanilla', name: 'Manzanilla', emoji: '🌼', seedCost: 1, riegos: 1, fumigar: 1 }
+            ];
+
+            let addedAny = false;
+            required.forEach(req => {
+                const exists = state.seeds.some(s => (s.id || '').toLowerCase() === req.id || (s.name || '').toLowerCase() === req.name.toLowerCase());
+                if (!exists) {
+                    state.seeds.push({ ...req, qty: 0, selected: true });
+                    addedAny = true;
+                }
+            });
+
+            // Proporción equilibrada: Ajo (insumo) -> Mostaza (cuidado) -> Manzanilla (principal)
+            const chainWeights = { ajo: 35, mostaza: 28, manzanilla: 36 };
+            state.seeds.forEach(s => {
+                const key = (s.id || '').toLowerCase();
+                const nameKey = (s.name || '').toLowerCase();
+                if (chainWeights[key] !== undefined) {
+                    s.qty = chainWeights[key];
+                } else if (chainWeights[nameKey] !== undefined) {
+                    s.qty = chainWeights[nameKey];
+                } else {
+                    s.qty = 0;
+                }
+            });
+
+            if (addedAny) {
+                renderSeedsGrid();
+                renderFieldsGrid();
+            }
+
+            // Ajusta automáticamente a la energía actual disponible (sin pasarse en ninguna máquina)
+            autoAdjustSeeds();
+        }
+
+        function generateLechugaChainPlan() {
+            // Asegura que existan Ajo, Calabaza y Lechuga en la lista
+            const required = [
+                { id: 'ajo', name: 'Ajo', emoji: '🧄', seedCost: 1, riegos: 2, fumigar: 0 },
+                { id: 'calabaza', name: 'Calabaza', emoji: '🎃', seedCost: 1, riegos: 1, fumigar: 1 },
+                { id: 'lechuga', name: 'Lechuga', emoji: '🥬', seedCost: 1, riegos: 1, fumigar: 0 }
+            ];
+
+            let addedAny = false;
+            required.forEach(req => {
+                const exists = state.seeds.some(s => (s.id || '').toLowerCase() === req.id || (s.name || '').toLowerCase() === req.name.toLowerCase());
+                if (!exists) {
+                    state.seeds.push({ ...req, qty: 0, selected: true });
+                    addedAny = true;
+                }
+            });
+
+            // Proporción equilibrada: Ajo (insumo) -> Calabaza (cuidado) -> Lechuga (principal)
+            const weights = { ajo: 35, calabaza: 28, lechuga: 36 };
+            state.seeds.forEach(s => {
+                const key = (s.id || '').toLowerCase();
+                const nameKey = (s.name || '').toLowerCase();
+                if (weights[key] !== undefined) {
+                    s.qty = weights[key];
+                } else if (weights[nameKey] !== undefined) {
+                    s.qty = weights[nameKey];
+                } else {
+                    s.qty = 0;
+                }
+            });
+
+            if (addedAny) {
+                renderSeedsGrid();
+                renderFieldsGrid();
+            }
+            autoAdjustSeeds();
+        }
+
         function updateMachineryCard(key, used, max, barColor) {
             const card = document.getElementById(`limit-card-${key}`);
             const badge = document.getElementById(`limit-badge-${key}`);
@@ -1366,9 +1466,21 @@
                 state.machinery[key] = Math.max(0, Number(el.value || 0));
                 state.energy = getMachineryTotals().total;
                 saveState();
-                renderAll();
+                syncTopControls();
+                renderSeedsGrid();
+                updateComboSummary();
             });
         });
+
+        chainPlanBtn.addEventListener('click', () => {
+            generateChainPlan();
+        });
+
+        if (chainLechugaBtn) {
+            chainLechugaBtn.addEventListener('click', () => {
+                generateLechugaChainPlan();
+            });
+        }
 
         distributeMaxBtn.addEventListener('click', () => {
             distributeMaxAllSeeds();
