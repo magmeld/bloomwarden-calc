@@ -111,6 +111,14 @@
                         Configura la energía disponible de tus Tractores, Cosechadoras y Fumigadoras por separado.
                     </p>
                 </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-semibold text-emerald-300/70 mr-1">Rápido:</span>
+                    <button type="button" data-energy-pct="100" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 transition active:scale-95">100%</button>
+                    <button type="button" data-energy-pct="75" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 border border-emerald-500/20 transition active:scale-95">75%</button>
+                    <button type="button" data-energy-pct="50" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 border border-emerald-500/20 transition active:scale-95">50%</button>
+                    <button type="button" data-energy-pct="25" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-forest-800 hover:bg-forest-700 text-emerald-200 border border-emerald-500/20 transition active:scale-95">25%</button>
+                    <button type="button" data-energy-pct="0" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/25 transition active:scale-95">0%</button>
+                </div>
             </div>
 
             <!-- Arar -->
@@ -1464,6 +1472,25 @@
         ].forEach(([el, key]) => {
             el.addEventListener('input', () => {
                 state.machinery[key] = Math.max(0, Number(el.value || 0));
+                state.energy = getMachineryTotals().total;
+                saveState();
+                syncTopControls();
+                renderSeedsGrid();
+                updateComboSummary();
+            });
+        });
+
+        // Botones rápidos de porcentaje de energía (100%, 75%, 50%, 25%, 0%)
+        document.querySelectorAll('[data-energy-pct]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const pct = Number(btn.getAttribute('data-energy-pct')) / 100;
+                const max = DEFAULT_STATE.machinery;
+                state.machinery.tractor1Energy = Math.round(max.tractor1Energy * pct);
+                state.machinery.tractor2Energy = Math.round(max.tractor2Energy * pct);
+                state.machinery.harvester1Energy = Math.round(max.harvester1Energy * pct);
+                state.machinery.harvester2Energy = Math.round(max.harvester2Energy * pct);
+                state.machinery.sprayer1Energy = Math.round(max.sprayer1Energy * pct);
+                state.machinery.sprayer2Energy = Math.round(max.sprayer2Energy * pct);
                 state.energy = getMachineryTotals().total;
                 saveState();
                 syncTopControls();
